@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141c40">
 <title>திருவருட்பா</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="book-icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/book-icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/book-apple-touch-180.png">
+<link rel="manifest" href="manifest.webmanifest?v=3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="திருவருட்பா">
@@ -686,6 +686,6 @@ addEventListener('claude:export',e=>{if(location.hash=='#search'&&window.__rows)
 load().catch(err=>{main.innerHTML='<div class="state"><img src="icon.svg" alt=""><b>பாடல்களை ஏற்ற இயலவில்லை</b><span>பக்கத்தை மீண்டும் திறக்கவும்.</span></div>';console.error(err)});
 }
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));</script>
 </body>
 </html>
