@@ -1,5 +1,5 @@
 // திருவருட்பா offline cache. Bump VERSION whenever any file changes.
-const VERSION = 'arutpa-v4';
+const VERSION = 'arutpa-v5';
 const FILES = ['./', 'index.html', 'songs.json', 'icon.svg', 'book-icon.svg', 'logo.jpg', 'manifest.webmanifest', 'apple-touch-icon.png',
   'icons/book-icon-192.png', 'icons/book-icon-512.png', 'icons/book-maskable-192.png', 'icons/book-maskable-512.png', 'icons/book-apple-touch-180.png'];
 const FONTS = 'arutpa-fonts';

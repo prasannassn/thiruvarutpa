@@ -176,6 +176,11 @@ h2.sec{font:600 13px/1 var(--sans);color:var(--soft);margin:28px 2px 10px;letter
 .fl button[aria-pressed=true]{background:var(--nofill);color:var(--noink);border-color:var(--nofill)}
 .more{display:block;width:100%;margin-top:12px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--acc);font-weight:600}
 /* guru */
+.guru .gby{color:var(--acc);font-weight:600}
+.guru .gsec{margin:8px 0 4px}
+.guru .gsec .sh,.guru>.sh{margin-bottom:10px}
+.gpager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0}
+.gpager a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:inherit;text-decoration:none;font-weight:600}
 .guru .gt{font-size:26px;margin:0;color:var(--acc)}
 .gv{position:relative;margin:0 0 30px}
 .gv .vn{display:block;text-align:center;color:var(--acc);font:700 16px/1 var(--sans);margin:0 0 12px;letter-spacing:1px}
@@ -500,19 +505,63 @@ const GURU=[
  {v:['வாழி என் ஆண்டவன்','வாழி எங்கோன் அருள் வாய்மை என்றும்','வாழி எம் மான்புகழ்','வாழி என் நாதன் மலர்ப் பதங்கள்','வாழி மெய்ச் சுத்தசன் மார்க்கப் பெருநெறி மாண்புகொண்டு','வாழி இவ் வையமும் வானமும் மற்றவும் வாழியவே']},
  {c:['அருட்பெருஞ்ஜோதி அருட்பெருஞ்ஜோதி','தனிப்பெருங்கருணை அருட்பெருஞ்ஜோதி','','திருவருட் பிரகாச வள்ளலார் திவ்ய திருவடிகளே','சரணம் ! சரணம் ! சரணம் !','','எல்லா உயிர்களும் இன்புற்று வாழ்க !','வள்ளல் மலரடி வாழ்க வாழ்க !']}
 ];
+const VAL='திருவருட்பிரகாச வள்ளலார்',KDS='கூடலூர் சிவ துரைசாமி தேசிகர்';
+/* Each குரு வணக்கம் song: t heading, by author, sub extra line, b = GURU block indexes (text unchanged). */
+const GSONGS=[
+ {by:'சிதம்பர சுவாமிகள்',b:[5]},
+ {t:'சற்குரு துதிகள்',sub:'வள்ளலார் தோத்திர திரட்டு',by:KDS,b:[0]},
+ {t:'சற்குரு துதிகள்',sub:'வள்ளலார் தோத்திர திரட்டு',by:KDS,b:[1]},
+ {t:'சற்குரு துதிகள்',sub:'வள்ளலார் தோத்திர திரட்டு',by:KDS,b:[2]},
+ {t:'சற்குரு துதிகள்',sub:'வள்ளலார் தோத்திர திரட்டு',by:KDS,b:[3]},
+ {by:'தொழுவூர் வேலாயுத முதலியார்',b:[7]},
+ {t:'அருணாம மந்திராமிர்தம்',sub:'வள்ளலார் மீது பாடியது',by:'தொழுவூர் வேலாயுதனார்',b:[9]},
+ {t:'திவ்விய பாதார்ச்சனைக் கீர்த்தனைகள்',by:'ச. மு. கந்தசாமி பிள்ளை',b:[13,14,15,16,17,18,19,20,21,22,23,24,25,26]},
+ {t:'தாய்மலர்ந்த பெருங்கருணை',b:[28]},
+ {t:'அகத்தியனோ வான்மிகியோ',b:[29,30]},
+ {t:'வருகைப் பதிகம்',sub:'திருஅருட்பிரகாச வள்ளலார் மீது அருளிச்செய்தது',by:KDS,b:[32,33,34,35,36,37,38,39,40,41,42,43]},
+ {t:'தனித் திருஅலங்கல்',sub:'ஆறாம் திருமுறை · #6-110-55',by:VAL,b:[46]},
+ {t:'தனித் திருஅலங்கல்',sub:'ஆறாம் திருமுறை · #6-110-54',by:VAL,b:[48]},
+ {t:'திருவருள் விழைதல்',sub:'ஆறாம் திருமுறை · #6-013-20',by:VAL,b:[50]},
+ {t:'ஜோதி ஜோதி',sub:'ஆறாம் திருமுறை · #6-150',by:VAL,b:[52]},
+ {t:'திருவருட்பேறு',sub:'ஆறாம் திருமுறை · #6-085-10',by:VAL,b:[54]},
+ {t:'பேரருள் வாய்மையை வியத்தல்',sub:'ஆறாம் திருமுறை · #6-095-10',by:VAL,b:[56]}
+];
+const GCLOSE=GURU[57];
+function gBlock(b){
+  if(b.v)return `<div class="gv">${b.n?`<span class="vn">${esc(b.n)}</span>`:''}<p class="verse">${b.v.map(l=>`<span class="ln">${esc(l)}</span>`).join('')}</p></div>`;
+  if(b.a)return `<p class="gattr">${esc(b.a)}</p><div class="gsep" aria-hidden="true"></div>`;
+  if(b.h)return `<h3 class="gh">${esc(b.h)}</h3>`;
+  if(b.s)return `<p class="gs">${esc(b.s)}</p>`;
+  if(b.lab)return `<p class="glab">${esc(b.lab)}</p>`;
+  if(b.k)return `<div class="gk">${b.k.map(x=>`<p><span>${esc(x.t)}</span>${x.r?`<em>${esc(x.r)}</em>`:''}</p>`).join('')}</div>`;
+  if(b.ref)return `<p class="gref">${esc(b.ref)}</p>`;
+  if(b.c)return `<div class="gc">${b.c.map(l=>l?`<span>${esc(l)}</span>`:'<br>').join('')}</div>`;
+  return '';}
+const gTitle=g=>g.t||g.by;
+const gFirst=g=>{const x=GURU[g.b.find(i=>GURU[i].v||GURU[i].k)];return x.v?x.v[0]:x.k[0].t};
+const gHead=(g,i)=>`<div class="sh"><span class="sn">${i+1}</span><div><h2>${esc(gTitle(g))}</h2>${g.sub?`<p>${esc(g.sub)}</p>`:''}${g.t&&g.by?`<p class="gby">${esc(g.by)}</p>`:''}</div></div>`;
 function guru(){
   setNav(false);tools(false);document.title='குரு வணக்கம் · திருவருட்பா';
-  const B=b=>{
-    if(b.v)return `<div class="gv">${b.n?`<span class="vn">${esc(b.n)}</span>`:''}<p class="verse">${b.v.map(l=>`<span class="ln">${esc(l)}</span>`).join('')}</p></div>`;
-    if(b.a)return `<p class="gattr">${esc(b.a)}</p><div class="gsep" aria-hidden="true"></div>`;
-    if(b.h)return `<h3 class="gh">${esc(b.h)}</h3>`;
-    if(b.s)return `<p class="gs">${esc(b.s)}</p>`;
-    if(b.lab)return `<p class="glab">${esc(b.lab)}</p>`;
-    if(b.k)return `<div class="gk">${b.k.map(x=>`<p><span>${esc(x.t)}</span>${x.r?`<em>${esc(x.r)}</em>`:''}</p>`).join('')}</div>`;
-    if(b.ref)return `<p class="gref">${esc(b.ref)}</p>`;
-    if(b.c)return `<div class="gc">${b.c.map(l=>l?`<span>${esc(l)}</span>`:'<br>').join('')}</div>`;
-    return '';};
-  show(`${crumb([])}<article class="song guru"><div class="shead"><h2 class="gt">குரு வணக்கம்</h2></div>${GURU.map(B).join('')}${lampSvg}</article>${foot}`);
+  show(`${crumb([])}<div class="ph"><h1>குரு வணக்கம்</h1><p>${GSONGS.length} பாடல்கள்</p></div>
+  <div class="modes"><a class="pri" href="#guru-1">ஒவ்வொரு பாடலாக</a><a href="#guru-all">ஒரே பக்கமாக</a></div>
+  <ul class="list">${GSONGS.map((g,i)=>`<li><a href="#guru-${i+1}"><span class="badge">${i+1}</span><span><span class="t">${esc(gTitle(g))}</span><span class="d">${g.t&&g.by?esc(g.by)+' · ':''}${esc(gFirst(g))}</span></span>${chev}</a></li>`).join('')}</ul>${foot}`);
+}
+function guruSong(n){
+  const i=n-1,g=GSONGS[i];if(!g)return guru();setNav(false);tools(false);document.title=gTitle(g)+' · குரு வணக்கம்';
+  const last=i==GSONGS.length-1;
+  show(`${crumb([['#guru','குரு வணக்கம்']])}<article class="song guru" id="gsong">${gHead(g,i)}${g.b.map(k=>gBlock(GURU[k])).join('')}${last?gBlock(GCLOSE):''}${lampSvg}
+  <div class="pos"><span>பாடல் ${n} / ${GSONGS.length}</span><a href="#guru-all" data-g="${n}">ஒரே பக்கமாகப் படிக்க ›</a></div></article>
+  <div class="gpager">${i?`<a href="#guru-${n-1}">‹ முந்தைய பாடல்</a>`:'<span></span>'}<a href="#guru">பட்டியல்</a>${last?'<span></span>':`<a href="#guru-${n+1}">அடுத்த பாடல் ›</a>`}</div>${foot}`);
+  let x0=null,y0=null;const el=$('gsong');
+  el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  el.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy)){const k=dx<0?n+1:n-1;if(GSONGS[k-1])location.hash='#guru-'+k}},{passive:true});
+  main.querySelector('[data-g]').onclick=()=>{wantG=n};
+}
+let wantG=0;
+function guruAll(){
+  setNav(false);tools(false);document.title='குரு வணக்கம் · திருவருட்பா';
+  show(`${crumb([['#guru','குரு வணக்கம்']])}<article class="song guru"><div class="shead"><h2 class="gt">குரு வணக்கம்</h2></div>${GSONGS.map((g,i)=>`<section class="gsec" id="g${i+1}">${gHead(g,i)}${g.b.map(k=>gBlock(GURU[k])).join('')}</section>`).join('<div class="gsep" aria-hidden="true"></div>')}${gBlock(GCLOSE)}${lampSvg}</article>${foot}`);
+  if(wantG){const el=$('g'+wantG);wantG=0;if(el)el.scrollIntoView()}
 }
 
 const THANKS={lead:'திருவருட்பா முதற்பதிப்பினில் தொண்டாற்றிய அன்பர்களைப் போற்றி வணங்குகிறோம்.',groups:[
@@ -643,6 +692,8 @@ function route(){
   else if(m=h.match(/^m(\d+)-p(\d+)-all$/))whole(+m[1]-1,+m[2]-1);
   else if(m=h.match(/^m(\d+)-p(\d+)$/))pathigam(+m[1]-1,+m[2]-1);
   else if(h=='guru')guru();
+  else if(h=='guru-all')guruAll();
+  else if(/^guru-\d+$/.test(h))guruSong(+h.slice(5));
   else if(h=='varalaru')varalaru();
   else if(m=h.match(/^m(\d+)$/))murai(+m[1]-1);
   else if(h=='search'&&$('q').value.trim())search($('q').value.trim());
