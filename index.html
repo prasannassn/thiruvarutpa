@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141c40">
+<title>திருவருட்பா</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="திருவருட்பா">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="திருவருட்பா - ஆறு திருமுறைகள், 5,818 பாடல்கள். Vallalar Universal Mission USA வெளியீடு.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--blue:#1f2a5a;--blue2:#28356f;--gold:#d9a441;--gold2:#a8782a;--flame:#f28c28;--cream:#fbf1dc;
+--bg:#f3ecdd;--paper:#fffbf2;--ink:#2f2a22;--soft:#7b705e;--line:#e6dcc6;--hi:#f7e6bd;--acc:#8a5a14;--bar:#1f2a5a;--barink:#f6eedb;
+--sans:"Noto Sans Tamil",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Noto Serif Tamil","Noto Serif",Georgia,serif;
+--r:16px;--verse:20px;--lh:2.2;--align:center;--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-read=paper]{--bg:#f4f4f1;--paper:#ffffff;--ink:#24242b;--soft:#6a6a74;--line:#e4e2dc;--hi:#fbeac2}
+:root[data-read=royal]{color-scheme:dark;--bg:#1f2a5a;--paper:#253167;--ink:#f3e6c4;--soft:#c2b792;--line:#34417e;--hi:#2f3c78;--acc:#ffd84d;--bar:#141c40;--barink:#f3e6c4}
+:root[data-read=royal] .cover{background:radial-gradient(120% 90% at 50% 0%,#202b62 0%,#141c40 70%);box-shadow:0 0 0 1px #ffd84d33,0 10px 30px #0004}
+:root[data-read=royal] .mur .badge,:root[data-read=royal] .chips a[aria-selected=true]{background:#ffd84d;color:#1f2a5a;border-color:#ffd84d}
+:root[data-read=royal] .badge{border-color:#ffd84d66;color:#ffd84d;background:transparent}
+:root[data-read=royal] .orn{color:#ffd84d}
+:root[data-read=royal] .seg button[aria-pressed=true]{background:#141c40}
+:root[data-read=royal] .song{box-shadow:0 1px 0 #ffd84d22,0 10px 28px #0003}
+:root[data-read=night]{color-scheme:dark;--bg:#12110e;--paper:#1b1a16;--ink:#e2d8c4;--soft:#9b917f;--line:#2d2a23;--hi:#3d3115;--acc:#e3b862;--bar:#1b1a16;--barink:#e9dfc6}
+:root{--nofill:#e3a83c;--noink:#1f2a5a;--noring:#1f2a5a}
+:root[data-read=royal],:root[data-read=night]{--nofill:#f28c28;--noink:#141c40;--noring:#f28c28}
+:root[data-read=night] .nav .pn{background:#3a3428;color:#f1e3c2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;min-height:100vh;transition:background .25s,color .25s;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--bar);color:var(--barink);box-shadow:0 1px 0 #ffffff10,0 6px 18px #0002}
+.bar{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:8px 10px 8px 14px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex:1;min-width:0}
+.brand img{width:32px;height:32px;border-radius:8px;flex:none}
+.brand b{font:600 18px/1 var(--serif);letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb{background:none;border:0;color:var(--barink);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;font:700 15px/1 var(--sans)}
+.hb:hover,.hb[aria-expanded=true]{background:#ffffff16}
+.tools{max-width:760px;margin:0 auto;padding:0 12px 12px;display:flex;gap:8px}
+.tools.closed{display:none}
+.field{position:relative;flex:1}
+.field svg{position:absolute;left:12px;top:50%;translate:0 -50%;color:#7b705e;width:18px;height:18px}
+.tools input{width:100%;height:40px;border-radius:12px;border:0;padding:0 14px 0 38px;font-size:16px;background:#fffbf2;color:#2f2a22;box-shadow:inset 0 0 0 1px #0000000d}
+.tools input::placeholder{color:#8a8172}
+.tools .num{flex:0 0 84px;padding-left:12px}
+
+/* layout */
+main{max-width:760px;margin:0 auto;padding:20px 16px 128px}
+main.enter{animation:fade .22s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;font-size:13px;margin:-8px 0 6px;color:var(--soft)}
+.crumb a{color:var(--acc);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.crumb span{padding:0 4px}
+.crumb a:hover{text-decoration:underline}
+.crumb i{font-style:normal;opacity:.6}
+.ph{margin:0 0 18px}
+.ph h1{font:600 26px/1.3 var(--serif);margin:0;color:var(--ink)}
+.ph p{margin:6px 0 0;color:var(--soft);font-size:14px}
+.kicker{display:block;font-size:12px;letter-spacing:.3px;color:var(--acc);font-weight:600;margin-bottom:4px}
+h2.sec{font:600 13px/1 var(--sans);color:var(--soft);margin:28px 2px 10px;letter-spacing:.3px}
+
+/* home */
+.cover{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#2c3a7a 0%,var(--blue) 60%);color:var(--cream);border-radius:22px;padding:26px 20px 22px;text-align:center;box-shadow:0 10px 30px #1f2a5a33}
+.cover::after{content:"";position:absolute;inset:auto -20% -60% -20%;height:70%;background:radial-gradient(closest-side,#d9a44126,transparent);pointer-events:none}
+.pub{display:inline-flex;align-items:center;gap:10px;padding:4px 14px 4px 4px;border-radius:999px;background:#ffffff12;font-size:13px;color:#f1dca6;font-weight:500}
+.vum{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:contain;padding:2px;flex:none;box-shadow:0 0 0 1px #00000014}
+.cover .icon{width:84px;height:84px;border-radius:20px;margin:18px auto 12px;display:block;box-shadow:0 8px 20px #0004}
+.cover .pre{font:500 14px/1.5 var(--serif);color:#e8dcbf;margin:0}
+.cover h1{font:700 40px/1.15 var(--serif);margin:4px 0 6px;color:#fff6e1;letter-spacing:.3px}
+.cover .au{font:600 16px/1.5 var(--serif);color:#f1dca6;margin:0 auto;max-width:22em}
+.cover .stats{font-size:13px;color:#d8ccb0;margin:0}
+.resume{position:relative;z-index:1;display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:20px;background:var(--gold);color:var(--blue);border:0;border-radius:14px;padding:12px 14px;min-height:56px;box-shadow:0 4px 14px #0003;transition:transform .15s var(--ease)}
+.resume:active{transform:scale(.99)}
+.resume b{display:block;font-size:15px}
+.resume small{display:block;font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resume span{flex:1;min-width:0}
+.resume svg{flex:none}
+
+/* rows */
+.list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);overflow:hidden}
+.list li+li{border-top:1px solid var(--line)}
+.list a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 16px;text-decoration:none;color:inherit;min-height:60px;transition:background .15s}
+.list a:hover{background:var(--hi)}
+.badge{min-width:38px;height:38px;padding:0 6px;border-radius:9px;display:grid;place-items:center;font:700 14px/1 var(--sans);color:var(--acc);border:1.5px solid var(--line);background:var(--bg);font-variant-numeric:tabular-nums}
+.sn{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:0 8px;border-radius:999px;background:var(--nofill);color:var(--noink);box-shadow:0 0 0 2px var(--noring);font:700 14px/1 var(--sans);font-variant-numeric:tabular-nums;text-decoration:none}
+.sn.sm{min-width:34px;height:30px;font-size:13px;box-shadow:0 0 0 1.5px var(--noring)}
+.mur .badge{background:var(--blue);color:var(--cream);border:0}
+.list .t{display:block;font:600 16px/1.4 var(--serif)}
+.list .d{display:block;color:var(--soft);font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list .x{display:block;font:15px/1.5 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list .c{color:var(--soft);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.list .k{color:var(--acc);font:600 14px/1 var(--sans);text-align:right;font-variant-numeric:tabular-nums}
+.chev{color:var(--soft);opacity:.6;width:18px;height:18px}
+.tk{display:flex;align-items:center;gap:14px;margin-top:12px;padding:16px;border:1px solid var(--line);background:var(--paper);border-radius:var(--r);text-decoration:none;color:inherit;transition:background .15s}
+.tk:hover{background:var(--hi)}
+.tk .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--hi);color:var(--acc);flex:none}
+.tk b{display:block;font:600 16px/1.4 var(--serif)}
+.tk small{display:block;color:var(--soft);font-size:13px}
+.tk span{flex:1}
+
+/* song */
+.song{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:32px 24px 26px;touch-action:pan-y;box-shadow:0 1px 2px #0000000a,0 8px 24px #0000000a}
+.shead{text-align:center;margin-bottom:32px}
+.shead .no{display:inline-grid;place-items:center;min-width:64px;height:64px;padding:0 16px;border-radius:32px;border:2px solid var(--gold);color:var(--gold);font:700 24px/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:1px;margin-bottom:6px}
+:root[data-read=royal] .shead .no{color:#ffd84d;border-color:#ffd84d}
+.sh{display:flex;align-items:center;gap:14px;margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.sh .sn{min-width:52px;height:52px;font-size:19px;flex:none}
+.sh h2{font:600 17px/1.35 var(--serif);margin:0;color:var(--ink)}
+.sh p{margin:2px 0 0;color:var(--soft);font-size:12.5px}
+.mtr{display:inline-block;font:600 13px/1.4 var(--sans);color:var(--acc);background:var(--hi);border-radius:8px;padding:3px 10px;margin:2px 0 0}
+.slab{text-align:center;font:600 15px/1.5 var(--serif);color:var(--acc);margin:0 0 14px}
+.tcm{text-align:center;font:600 calc(var(--verse) - 3px)/1.6 var(--serif);color:var(--acc);margin:0 0 22px;letter-spacing:.3px}
+.tcm.end{margin:22px 0 0}
+.goln{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin:-8px 0 18px;font-size:13px;color:var(--soft)}
+.goln input{width:96px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font-size:15px}
+.goln button{height:40px;border-radius:10px;border:0;background:var(--hi);color:var(--acc);font-weight:600;padding:0 14px}
+.shead h2{font:600 19px/1.45 var(--serif);margin:12px 0 2px;color:var(--ink)}
+.shead p{margin:0;color:var(--soft);font-size:13px}
+.verse{font:400 var(--verse)/var(--lh) var(--serif);margin:0 auto;max-width:34em;text-align:var(--align);color:var(--ink);font-feature-settings:"kern"}
+.verse .ln{display:block;text-wrap:balance;position:relative;margin-bottom:.25em}
+.verse .ln:last-child{margin-bottom:0}
+.verse .gap{display:block;height:1em}
+.verse.nums{padding-right:2.4em}
+.verse .lno{position:absolute;right:-2.6em;top:.15em;width:2.2em;text-align:right;font:500 11px/var(--lh) var(--sans);font-style:normal;color:var(--soft);opacity:.85;text-indent:0}
+.verse .ln.hit{background:var(--hi);border-radius:6px}
+:root[data-align=start] .verse .ln{text-wrap:pretty;padding-left:1.6em;text-indent:-1.6em}
+.orn{display:flex;align-items:center;gap:12px;color:var(--gold);margin:22px auto 0;max-width:200px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.orn{max-width:260px!important}
+.orn svg.lamp{width:84px;height:80px;flex:none;overflow:visible}
+.cover .clamp{display:block;width:130px;height:125px;margin:10px auto 4px;position:relative;z-index:1;overflow:visible}
+.lamp .flm{transform-origin:60px 65px;transform-box:view-box;animation:flick 1.9s ease-in-out infinite}
+.lamp .flm .fc{transform-origin:60px 63px;transform-box:view-box;animation:core 1.3s ease-in-out infinite}
+.lamp .lglow{transform-origin:60px 40px;transform-box:view-box;animation:glow 1.9s ease-in-out infinite}
+@keyframes flick{0%{transform:scale(1,1) skewX(0)}12%{transform:scale(.95,1.07) skewX(-2.5deg)}25%{transform:scale(1.03,.95) skewX(1.5deg)}38%{transform:scale(.97,1.05) skewX(2.5deg)}50%{transform:scale(1.02,.97) skewX(-1deg)}63%{transform:scale(.96,1.08) skewX(-3deg)}77%{transform:scale(1.04,.94) skewX(2deg)}89%{transform:scale(.98,1.03) skewX(.5deg)}100%{transform:scale(1,1) skewX(0)}}
+@keyframes core{0%,100%{transform:scale(1,1);opacity:1}30%{transform:scale(.92,1.06);opacity:.9}60%{transform:scale(1.05,.94);opacity:1}80%{transform:scale(.96,1.04);opacity:.85}}
+@keyframes glow{0%,100%{opacity:1;transform:scale(1)}25%{opacity:.78;transform:scale(.95)}50%{opacity:.95;transform:scale(1.03)}63%{opacity:.72;transform:scale(.94)}77%{opacity:1;transform:scale(1.05)}}
+.pos{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:12px;margin-top:18px;padding-top:4px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+
+/* whole pathigam */
+.vm{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--paper);border:1px solid var(--line);margin:0 0 14px}
+.vm a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;text-align:center;padding:0 6px}
+.vm a[aria-current=page]{background:var(--nofill);color:var(--noink)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.modes a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;text-align:center;padding:0 10px}
+.modes a.pri{background:var(--gold);color:#1f2a5a;border-color:var(--gold)}
+.whole .item{padding:8px 0 30px}
+.whole .item+.item{border-top:1px solid var(--line);padding-top:30px}
+.whole .num{display:block;text-align:center;margin:0 auto 18px}
+.whole .num .sn{min-width:46px;height:46px;font-size:17px}
+.pn2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.pn2 a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:inherit;text-decoration:none;min-height:56px}
+.pn2 a small{color:var(--soft);font-size:12px}.pn2 a b{font:600 14px/1.4 var(--serif)}
+.pn2 a:last-child{text-align:right}
+.pos a{color:var(--acc);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.ph .mtr{margin-top:8px}
+.fl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.fl button{min-height:40px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600;font-size:13px;padding:0 10px}
+.fl button[aria-pressed=true]{background:var(--nofill);color:var(--noink);border-color:var(--nofill)}
+.more{display:block;width:100%;margin-top:12px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--acc);font-weight:600}
+/* guru */
+.guru .gt{font-size:26px;margin:0;color:var(--acc)}
+.gv{position:relative;margin:0 0 30px}
+.gv .vn{display:block;text-align:center;color:var(--acc);font:700 16px/1 var(--sans);margin:0 0 12px;letter-spacing:1px}
+:root[data-read=royal] .gv .vn{color:#ffd84d}
+.verse .ln.ind{padding-left:2em}
+:root[data-align=start] .verse .ln.ind{padding-left:3.6em}
+.gattr{text-align:right;color:var(--acc);font:600 15px/1.6 var(--serif);margin:-14px 0 0}
+.gsep{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.6;margin:22px auto 30px;max-width:260px}
+.gh{text-align:center;font:600 calc(var(--verse) - 1px)/1.6 var(--serif);color:var(--acc);margin:8px 0 6px}
+.gs{text-align:center;color:var(--soft);margin:0 0 6px;font-size:15px}
+.glab{text-align:center;color:var(--gold);font:600 15px/1.4 var(--sans);margin:18px 0 8px}
+:root[data-read=royal] .glab{color:#ffd84d}
+.gk{margin:0 0 18px}
+.gk p{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 12px;margin:0 0 .3em;font:var(--verse)/var(--lh) var(--serif);text-align:center}
+.gk em{font-style:normal;color:var(--acc);font-weight:600}
+.gref{text-align:center;color:var(--acc);font:600 14px/1.5 var(--sans);margin:10px 0 14px;padding:6px 12px;border-radius:10px;background:var(--hi)}
+.gc{text-align:center;font:600 var(--verse)/1.9 var(--serif);color:var(--acc);margin:14px 0 6px}
+.gc span{display:block}
+.gcard{display:flex;align-items:center;gap:14px;margin-top:16px;padding:18px;border:1px solid var(--gold);background:var(--paper);border-radius:var(--r);text-decoration:none;color:inherit}
+.gcard .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1f2a5a;flex:none}
+.gcard b{display:block;font:700 18px/1.4 var(--serif);color:var(--acc)}
+.gcard small{display:block;color:var(--soft);font-size:13px}
+.gcard span{flex:1}
+/* thanks */
+.thanks{text-align:center}
+.thanks .tlead{font:600 calc(var(--verse) - 1px)/1.8 var(--serif);margin:0 auto;max-width:26em;color:var(--acc)}
+.thanks section{margin-top:26px}
+.thanks h3{display:inline-block;font:600 13px/1.5 var(--sans);color:var(--soft);margin:0 0 10px;padding:3px 12px;border-radius:999px;background:var(--hi)}
+.thanks section p{font:calc(var(--verse) - 2px)/1.75 var(--serif);margin:0 0 6px}
+
+/* foot */
+.foot{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:28px;color:var(--soft);font-size:13px}
+.foot .vum{width:34px;height:34px}
+.note{font-size:12px;color:var(--soft);margin:10px 0 0;text-align:center;opacity:.85}
+
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--bar);color:var(--barink);padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px #0002;transition:transform .25s var(--ease)}
+.nav.hide{display:block!important;transform:translateY(110%)}
+.nav div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr auto auto 1fr;gap:8px;align-items:center}
+.nav button{display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;min-height:48px;background:#ffffff14;color:var(--barink);font-weight:600;font-size:15px;padding:0 14px}
+.nav .pn{background:var(--gold);color:#1f2a5a}
+.nav button:disabled{opacity:.35}
+.nav .sq{width:52px;padding:0}
+
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:10;display:grid;align-items:end;background:#0007;transition:opacity .2s}
+.sheet.hide{display:grid!important;opacity:0;pointer-events:none}
+.sheet>div{background:var(--paper);color:var(--ink);border-radius:22px 22px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));max-width:560px;width:100%;margin:0 auto;box-shadow:0 -8px 30px #0005;transition:transform .25s var(--ease)}
+.sheet.hide>div{transform:translateY(40px)}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 12px}
+.sheet h3{margin:0;font:600 18px/1.3 var(--serif);display:flex;justify-content:space-between;align-items:center}
+.sheet h3 button{border:0;background:var(--hi);color:var(--ink);border-radius:12px;min-height:40px;padding:0 16px;font-weight:600;font-size:14px}
+.row{margin-top:18px}
+.row>span{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-bottom:8px}
+.size{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:12px;align-items:center}
+.size button{height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.size .s{font-size:14px}.size .b{font-size:22px}
+.size input{width:100%;accent-color:var(--gold2);height:28px}
+.prev{margin-top:12px;text-align:center;font:var(--verse)/1.6 var(--serif);border-radius:12px;padding:10px;background:var(--bg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.seg button{min-height:42px;border-radius:10px;border:0;background:none;color:var(--ink);font-weight:500;font-size:13px;padding:0 4px;display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 3px #0002;font-weight:700;color:var(--acc)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #0003}
+
+/* actions, chips, toast */
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;margin-top:16px}
+.acts a,.acts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font-size:12px;font-weight:500}
+.acts a:hover,.acts button:hover{background:var(--hi)}
+.acts svg{width:20px;height:20px;color:var(--acc)}
+.acts [aria-pressed=true]{background:var(--hi);border-color:var(--gold)}
+.acts [aria-pressed=true] svg{fill:var(--gold)}
+.acts [hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chips a{min-width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font:600 17px/1 var(--serif)}
+.chips a[aria-selected=true]{background:var(--blue);color:var(--cream);border-color:var(--blue)}
+.toast{position:fixed;left:50%;bottom:96px;translate:-50% 20px;z-index:12;background:#1f2a5a;color:#fbf1dc;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,translate .2s;box-shadow:0 6px 18px #0004}
+.toast.on{opacity:1;translate:-50% 0}
+.qk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.qk a{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:inherit;text-decoration:none;min-height:64px}
+.qk a:hover{background:var(--hi)}
+.qk .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--hi);color:var(--acc);flex:none}
+.qk b{font:600 15px/1.35 var(--serif)}
+.sod{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-left:4px solid var(--gold);background:var(--paper);border-radius:var(--r);padding:16px 18px}
+.sod:hover{background:var(--hi)}
+.sod .v{font:var(--verse)/1.8 var(--serif);margin:6px 0;text-align:center}
+.sod .v span{display:block}
+.sod small{display:block;color:var(--soft);font-size:13px;text-align:center}
+.about section+section{margin-top:22px}
+.about h3{font:600 16px/1.4 var(--serif);color:var(--acc);margin:0 0 6px}
+.about p{font:calc(var(--verse) - 3px)/1.85 var(--serif);margin:0}
+.shead .ic{display:inline-grid}
+/* states */
+.res mark{background:var(--hi);color:inherit;border-radius:3px;padding:0 1px}
+.state{text-align:center;padding:56px 16px;color:var(--soft)}
+.state img{width:72px;height:72px;border-radius:18px;margin-bottom:16px;box-shadow:0 6px 18px #0002}
+.state b{display:block;color:var(--ink);font:600 18px/1.4 var(--serif);margin-bottom:4px}
+.state .b{height:4px;border-radius:4px;background:var(--line);overflow:hidden;max-width:240px;margin:18px auto 8px}
+.state .b i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.state small{font-size:12px;font-variant-numeric:tabular-nums}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:420px){.bar{padding-left:12px}.brand b{font-size:17px}.tools .num{flex-basis:92px}main{padding:16px 12px 128px}.song{padding:24px 14px 18px;border-radius:18px}.cover h1{font-size:34px}.list a{padding:13px 14px;gap:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#home" aria-label="முகப்பு"><img src="icon.svg" alt=""><b>திருவருட்பா</b></a>
+    <button class="hb" id="sbtn" aria-label="தேடல்" aria-expanded="false" aria-controls="tools"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="hb" id="aa" aria-label="எழுத்து அளவும் நிறமும்">அஅ</button>
+  </div>
+  <div class="tools" id="tools">
+    <div class="field"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="சொல் தேடுக · jothi" aria-label="பாடல் தேடல்" autocomplete="off" enterkeyhint="search"></div>
+    <input id="jump" class="num" type="number" inputmode="numeric" min="1" max="5818" placeholder="எண்" aria-label="பாடல் எண்ணுக்குச் செல்" enterkeyhint="go">
+  </div>
+</header>
+<main id="main"><div class="state"><img src="icon.svg" alt=""><b>திருவருட்பா</b><span>பாடல்கள் ஏற்றப்படுகின்றன</span><div class="b"><i id="bar"></i></div><small id="pct"></small></div></main>
+<nav class="nav hide" id="nav"><div>
+  <button id="prev" class="pn"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>முந்தைய</button>
+  <button id="aa2" class="sq" aria-label="எழுத்து அளவும் நிறமும்">அஅ</button>
+  <button id="list" class="sq" aria-label="பதிகப் பட்டியல்"><svg class="i" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
+  <button id="next" class="pn">அடுத்த<svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+</div></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sheet hide" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht"><div>
+  <div class="grab"></div>
+  <h3><span id="sht">படிக்கும் வசதி</span><button id="done">முடிந்தது</button></h3>
+  <div class="row"><span><span>எழுத்து அளவு</span><b id="szv">20</b></span>
+    <div class="size"><button class="s" id="smaller" aria-label="எழுத்தைச் சிறிதாக்கு">அ−</button><input id="szr" type="range" min="15" max="34" step="1" aria-label="எழுத்து அளவு"><button class="b" id="bigger" aria-label="எழுத்தைப் பெரிதாக்கு">அ+</button></div>
+    <div class="prev">அருட்பெருஞ்ஜோதி அருட்பெருஞ்ஜோதி</div></div>
+  <div class="row"><span>நிறம்</span><div class="seg" id="theme">
+    <button data-v="royal"><i class="sw" style="background:#1f2a5a;border-color:#ffd84d"></i>நீலம்</button>
+    <button data-v="sepia"><i class="sw" style="background:#f3ecdd"></i>மென்மை</button>
+    <button data-v="paper"><i class="sw" style="background:#ffffff"></i>வெண்மை</button>
+    <button data-v="night"><i class="sw" style="background:#1b1a16"></i>இரவு</button></div></div>
+  <div class="row"><span>வரி அமைப்பு</span><div class="seg" id="align">
+    <button data-v="start">இடப்பக்கம்</button><button data-v="center">நடுவில்</button></div></div>
+  <div class="row"><span>வரி இடைவெளி</span><div class="seg" id="lh">
+    <button data-v="1.9">இயல்பு</button><button data-v="2.2">அகலம்</button><button data-v="2.6">மிக அகலம்</button></div></div>
+</div></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('arutpa.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('arutpa.'+k,JSON.stringify(v))}catch(e){}}};
+let D=null,S=[],P=[],keys=null,flat=null,cur=null;
+const lampSvg='<div class="orn" aria-hidden="true"><svg class="lamp" viewBox="10 0 100 96"><defs><radialGradient id="lmBody" cx="50%" cy="10%" r="95%"><stop offset="0" stop-color="#d98552"/><stop offset=".4" stop-color="#a84d24"/><stop offset=".78" stop-color="#6e2c10"/><stop offset="1" stop-color="#461a07"/></radialGradient><linearGradient id="lmLip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6a274"/><stop offset="1" stop-color="#ad582e"/></linearGradient><radialGradient id="lmOil" cx="50%" cy="85%" r="75%"><stop offset="0" stop-color="#f0b04a"/><stop offset=".35" stop-color="#93541a"/><stop offset="1" stop-color="#3a1d06"/></radialGradient><radialGradient id="lmHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".55"/><stop offset=".45" stop-color="#ff9d2e" stop-opacity=".16"/><stop offset="1" stop-color="#ff8a00" stop-opacity="0"/></radialGradient><radialGradient id="lmWarm" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb15a" stop-opacity=".6"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient><linearGradient id="lmFl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3d6fd6" stop-opacity=".5"/><stop offset=".1" stop-color="#ffd27a"/><stop offset=".45" stop-color="#ffb02e"/><stop offset=".8" stop-color="#ff7a12"/><stop offset="1" stop-color="#e2470a" stop-opacity=".2"/></linearGradient><radialGradient id="lmCore" cx="50%" cy="72%" r="60%"><stop offset="0" stop-color="#fffef6"/><stop offset=".55" stop-color="#fff1b8"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><filter id="lmClay" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .22  0 0 0 0 .1  0 0 0 0 .04  0 0 0 .55 -.1" result="t"/><feComposite in="t" in2="SourceGraphic" operator="in" result="tt"/><feBlend in="tt" in2="SourceGraphic" mode="multiply"/></filter><filter id="lmSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".55"/></filter><filter id="lmBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs><circle class="lglow" cx="60" cy="38" r="36" fill="url(#lmHalo)"/><ellipse cx="60" cy="90" rx="38" ry="4.5" fill="#000" opacity=".35" filter="url(#lmBlur)"/><path d="M18 56C19 73 38 86 60 86C82 86 101 73 102 56C102 62 86 66 66 68.5L60 72L54 68.5C34 66 18 62 18 56Z" fill="url(#lmBody)" filter="url(#lmClay)"/><ellipse cx="60" cy="76" rx="15" ry="6" fill="url(#lmWarm)" opacity=".7"/><path d="M18 56C18 48 38 43 60 43C82 43 102 48 102 56C102 62 86 66 66 68.5L60 72L54 68.5C34 66 18 62 18 56Z" fill="url(#lmLip)" filter="url(#lmClay)"/><path d="M23 56C23 50 40 47 60 47C80 47 97 50 97 56C97 60.5 83 63.3 65 65.4L60 68L55 65.4C37 63.3 23 60.5 23 56Z" fill="url(#lmOil)"/><path d="M32 52.5C40 50.3 50 49.5 58 49.6" stroke="#ffd79a" stroke-opacity=".35" stroke-width="1.1" fill="none" stroke-linecap="round" filter="url(#lmSoft)"/><ellipse cx="60" cy="63" rx="17" ry="6.5" fill="url(#lmWarm)"/><path d="M60 56.5L60 66" stroke="#f3e6cf" stroke-width="2.6" stroke-linecap="round"/><path d="M60 56.5L60 66" stroke="#b8a07a" stroke-width=".7" stroke-dasharray="1.2 1.4" fill="none"/><path d="M60 63.6L60 67.6" stroke="#1d120a" stroke-width="2.8" stroke-linecap="round"/><g class="flm"><path d="M60 65C53.5 63 50.5 56 51.5 48C52.5 39 57.5 32 60 22C62.5 32 67.5 39 68.5 48C69.5 56 66.5 63 60 65Z" fill="url(#lmFl)" filter="url(#lmSoft)"/><path class="fc" d="M60 62.5C56.6 61 55.6 56.5 56 52C56.6 46.8 59 42.5 60 37.5C61 42.5 63.4 46.8 64 52C64.4 56.5 63.4 61 60 62.5Z" fill="url(#lmCore)" filter="url(#lmSoft)"/></g></svg></div>';
+const chev='<svg class="i chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>';
+const foot='<div class="foot"><img class="vum" src="logo.jpg" alt=""><span>Vallalar Universal Mission USA வெளியீடு</span></div>';
+const plural=n=>n>1?'கள்':'';
+
+/* ---------- transliteration ---------- */
+const V={'அ':'a','ஆ':'aa','இ':'i','ஈ':'ii','உ':'u','ஊ':'uu','எ':'e','ஏ':'ee','ஐ':'ai','ஒ':'o','ஓ':'oo','ஔ':'au','ஃ':'h'};
+const K={'க':'k','ங':'ng','ச':'ch','ஞ':'nj','ட':'t','ண':'n','த':'th','ந':'n','ப':'p','ம':'m','ய':'y','ர':'r','ல':'l','வ':'v','ழ':'zh','ள':'l','ற':'r','ன':'n','ஜ':'j','ஷ':'sh','ஸ':'s','ஹ':'h','ஶ':'sh'};
+const M={'ா':'aa','ி':'i','ீ':'ii','ு':'u','ூ':'uu','ெ':'e','ே':'ee','ை':'ai','ொ':'o','ோ':'oo','ௌ':'au','்':'','ௗ':'au'};
+function tr(s){let o='';for(let i=0;i<s.length;i++){const c=s[i],n=s[i+1];if(K[c]){o+=K[c];if(n in M){o+=M[n];i++}else o+='a'}else if(V[c])o+=V[c];else if(c in M){}else o+=c.toLowerCase()}return o}
+function loose(s){
+  s=tr(s).toLowerCase().replace(/[^a-z]/g,'');
+  s=s.replace(/[gj]n/g,'n').replace(/zh/g,'l').replace(/sh/g,'s').replace(/ch/g,'s').replace(/[tdg]h/g,m=>({th:'t',dh:'t',gh:'k'}[m])).replace(/[pb]h/g,'p').replace(/kh/g,'k').replace(/jh/g,'s').replace(/ng/g,'nk').replace(/nj/g,'n');
+  s=s.replace(/[cj]/g,'s').replace(/d/g,'t').replace(/g/g,'k').replace(/[bf]/g,'p').replace(/q/g,'k').replace(/w/g,'v').replace(/z/g,'l').replace(/x/g,'ks').replace(/h/g,'');
+  s=s.replace(/([ktpsnmrlv])y(?=[aeiou])/g,'$1').replace(/y$/,'i').replace(/([aeiou])y(?=[^aeiou]|$)/g,'$1i').replace(/ei/g,'ai');
+  s=s.replace(/m(?=[^aeiou])/g,'n').replace(/ns/g,'n').replace(/[lr](?=[kstp])/g,'t');
+  s=s.replace(/(.)\1+/g,'$1');
+  return s;
+}
+const tamilRaw=s=>s.replace(/[^\u0B80-\u0BFF]/g,'');
+const txt=l=>l.split('\t')[0];
+const clean=L=>L.filter(Boolean).map(txt);
+const metre=s=>D.metres[s.mt]||'';
+function verseHtml(L,hl){const nums=L.some(l=>l.includes('\t'));let k=0;return `<p class="verse${nums?' nums':''}">${L.map(l=>{if(!l)return '<span class="gap"></span>';k++;const [t,no]=l.split('\t');return `<span class="ln${hl&&hl(t)?' hit':''}" data-k="${k}">${esc(t)}${no?`<i class="lno">${no}</i>`:''}</span>`}).join('')}</p>`}
+const TCM='திருச்சிற்றம்பலம்';
+function vm(p,mode,n){return `<nav class="vm" aria-label="படிக்கும் முறை"><a href="#s${n||p.s[0][0]}" data-m="one"${mode=='one'?' aria-current="page"':''}>ஒவ்வொரு பாடலாக</a><a href="#m${p.mi+1}-p${p.pi+1}-all" data-m="all"${mode=='all'?' aria-current="page"':''}>முழுப் பதிகமாக</a></nav>`}
+let wantW=null;
+
+/* ---------- data ---------- */
+async function load(){
+  const r=await fetch('songs.json');const tot=+r.headers.get('content-length')||0;const rd=r.body.getReader();const parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('pct').textContent=(got/1048576).toFixed(1)+' MB'+(tot?' / '+(tot/1048576).toFixed(1)+' MB':'');if(tot)$('bar').style.width=(100*got/tot)+'%'}
+  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+  D=JSON.parse(new TextDecoder().decode(buf));
+  D.m.forEach((mu,mi)=>mu.p.forEach((p,pi)=>{p.mi=mi;p.pi=pi;p.first=S.length;P.push(p);p.s.forEach((s,si)=>S.push({n:s[0],c:s[1],l:s[2],mt:s[3],lb:s[4]||null,mi,pi,si}));const ms=[];p.s.forEach(s=>{const t=D.metres[s[3]];if(t&&!ms.includes(t))ms.push(t)});p.mts=ms}));
+  addEventListener('hashchange',route);
+  if(!location.hash||location.hash=='#'){const last=store.get('last',null);if(last&&last>=1&&last<=S.length){location.replace('#s'+last);}}
+  route();
+  (window.requestIdleCallback||setTimeout)(buildIndex);
+}
+function buildIndex(){
+  if(keys)return;
+  keys=S.map(s=>loose(clean(s.l).join(' ')));flat=S.map(s=>tamilRaw(clean(s.l).join('')));
+  P.forEach(p=>{p.k=loose(p.t);p.r=tamilRaw(p.t)});
+}
+
+
+
+/* ---------- views ---------- */
+const main=$('main');
+function show(html){main.classList.remove('enter');void main.offsetWidth;main.innerHTML=html;main.classList.add('enter');scrollTo(0,0)}
+function setNav(on){$('nav').classList.toggle('hide',!on)}
+function tools(open){$('tools').classList.toggle('closed',!open);$('sbtn').setAttribute('aria-expanded',open)}
+const crumb=parts=>`<nav class="crumb" aria-label="வழி"><a href="#home">முகப்பு</a>${parts.map(([h,t])=>`<i>›</i>${h?`<a href="${h}">${esc(t)}</a>`:`<span>${esc(t)}</span>`}`).join('')}</nav>`;
+const pIndex=s=>P.findIndex(p=>p.mi===s.mi&&p.pi===s.pi);
+function home(){
+  setNav(false);tools(true);document.title='திருவருட்பா';
+  const last=store.get('last',null);const ls=last&&S[last-1];
+  show(`<section class="cover">
+    <div class="pub"><img class="vum" src="logo.jpg" alt="Vallalar Universal Mission USA"><span>Vallalar Universal Mission USA வெளியீடு</span></div>
+    <svg class="lamp clamp" viewBox="10 0 100 96" role="img" aria-label="அகல் விளக்கு"><defs><radialGradient id="lcBody" cx="50%" cy="10%" r="95%"><stop offset="0" stop-color="#d98552"/><stop offset=".4" stop-color="#a84d24"/><stop offset=".78" stop-color="#6e2c10"/><stop offset="1" stop-color="#461a07"/></radialGradient><linearGradient id="lcLip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6a274"/><stop offset="1" stop-color="#ad582e"/></linearGradient><radialGradient id="lcOil" cx="50%" cy="85%" r="75%"><stop offset="0" stop-color="#f0b04a"/><stop offset=".35" stop-color="#93541a"/><stop offset="1" stop-color="#3a1d06"/></radialGradient><radialGradient id="lcHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".55"/><stop offset=".45" stop-color="#ff9d2e" stop-opacity=".16"/><stop offset="1" stop-color="#ff8a00" stop-opacity="0"/></radialGradient><radialGradient id="lcWarm" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb15a" stop-opacity=".6"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient><linearGradient id="lcFl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3d6fd6" stop-opacity=".5"/><stop offset=".1" stop-color="#ffd27a"/><stop offset=".45" stop-color="#ffb02e"/><stop offset=".8" stop-color="#ff7a12"/><stop offset="1" stop-color="#e2470a" stop-opacity=".2"/></linearGradient><radialGradient id="lcCore" cx="50%" cy="72%" r="60%"><stop offset="0" stop-color="#fffef6"/><stop offset=".55" stop-color="#fff1b8"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><filter id="lcClay" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .22  0 0 0 0 .1  0 0 0 0 .04  0 0 0 .55 -.1" result="t"/><feComposite in="t" in2="SourceGraphic" operator="in" result="tt"/><feBlend in="tt" in2="SourceGraphic" mode="multiply"/></filter><filter id="lcSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".55"/></filter><filter id="lcBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs><circle class="lglow" cx="60" cy="38" r="36" fill="url(#lcHalo)"/><ellipse cx="60" cy="90" rx="38" ry="4.5" fill="#000" opacity=".35" filter="url(#lcBlur)"/><path d="M18 56C19 73 38 86 60 86C82 86 101 73 102 56C102 62 86 66 66 68.5L60 72L54 68.5C34 66 18 62 18 56Z" fill="url(#lcBody)" filter="url(#lcClay)"/><ellipse cx="60" cy="76" rx="15" ry="6" fill="url(#lcWarm)" opacity=".7"/><path d="M18 56C18 48 38 43 60 43C82 43 102 48 102 56C102 62 86 66 66 68.5L60 72L54 68.5C34 66 18 62 18 56Z" fill="url(#lcLip)" filter="url(#lcClay)"/><path d="M23 56C23 50 40 47 60 47C80 47 97 50 97 56C97 60.5 83 63.3 65 65.4L60 68L55 65.4C37 63.3 23 60.5 23 56Z" fill="url(#lcOil)"/><path d="M32 52.5C40 50.3 50 49.5 58 49.6" stroke="#ffd79a" stroke-opacity=".35" stroke-width="1.1" fill="none" stroke-linecap="round" filter="url(#lcSoft)"/><ellipse cx="60" cy="63" rx="17" ry="6.5" fill="url(#lcWarm)"/><path d="M60 56.5L60 66" stroke="#f3e6cf" stroke-width="2.6" stroke-linecap="round"/><path d="M60 56.5L60 66" stroke="#b8a07a" stroke-width=".7" stroke-dasharray="1.2 1.4" fill="none"/><path d="M60 63.6L60 67.6" stroke="#1d120a" stroke-width="2.8" stroke-linecap="round"/><g class="flm"><path d="M60 65C53.5 63 50.5 56 51.5 48C52.5 39 57.5 32 60 22C62.5 32 67.5 39 68.5 48C69.5 56 66.5 63 60 65Z" fill="url(#lcFl)" filter="url(#lcSoft)"/><path class="fc" d="M60 62.5C56.6 61 55.6 56.5 56 52C56.6 46.8 59 42.5 60 37.5C61 42.5 63.4 46.8 64 52C64.4 56.5 63.4 61 60 62.5Z" fill="url(#lcCore)" filter="url(#lcSoft)"/></g></svg>
+    <p class="pre au">திருவருட்பிரகாச வள்ளலார் என்னும் சிதம்பரம் இராமலிங்கம் அருளிய</p>
+    <h1>திருவருட்பா</h1>
+    <p class="stats">ஆறு திருமுறைகள் · ${P.length} பதிகங்கள் · ${S.length} பாடல்கள்</p>
+    ${ls?`<button class="resume" id="resume"><span><b>தொடர்ந்து படிக்க · பாடல் ${ls.n}</b><small>${esc(P[pIndex(ls)].t)}</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>`:''}
+  </section>
+  <a class="gcard" href="#guru"><span class="ic"><svg class="i" viewBox="0 0 40 40" style="width:26px;height:26px;stroke:none"><path d="M20 4c5 6 6 11 4 16-1 3-7 3-8 0-2-5-1-10 4-16z" fill="#1f2a5a"/><path d="M6 26q14 12 28 0z" fill="#1f2a5a"/></svg></span><span><b>குரு வணக்கம்</b></span>${chev}</a>
+  <a class="gcard" href="#varalaru"><span class="ic"><svg class="i" viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6"/></svg></span><span><b>திருஅருட்பா வரலாறு</b><small>தொழுவூர் வேலாயுத முதலியார்</small></span>${chev}</a>
+  ${(()=>{const t=todaySong();return `<h2 class="sec">இன்றைய பாடல்</h2><a class="sod" href="#s${t.n}"><span class="kicker">${esc(P[pIndex(t)].t)}</span><p class="v">${clean(t.l).slice(0,2).map(l=>`<span>${esc(l)}</span>`).join('')}</p><small>பாடல் ${t.n} · முழுப் பாடலைப் படிக்க</small></a>`})()}
+  <h2 class="sec">திருமுறைகள்</h2>
+  <ul class="list">${D.m.map((m,i)=>`<li class="mur"><a href="#m${i+1}"><span class="badge">${i+1}</span><span><span class="t">${esc(m.t)}</span><span class="d">${m.p.length} பதிகங்கள் · ${m.p.reduce((a,p)=>a+p.s.length,0)} பாடல்கள்</span></span>${chev}</a></li>`).join('')}</ul>
+  <div class="qk">
+    <a href="#fav"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><b>பிடித்தவை</b></a>
+    <a href="#index"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg></span><b>முதற்குறிப்பு அகரவரிசை</b></a>
+    <a href="#about"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></span><b>இந்நூல் பற்றி</b></a>
+    <a href="#thanks"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></span><b>நன்றி</b></a>
+  </div>
+  ${foot}`);
+  if(ls)$('resume').onclick=()=>location.hash='#s'+ls.n;
+}
+function murai(mi){
+  const m=D.m[mi];if(!m)return home();setNav(false);tools(false);document.title=m.t+' · திருவருட்பா';
+  show(`${crumb([])}<div class="ph"><span class="kicker">திருமுறை ${mi+1}</span><h1>${esc(m.t)}</h1><p>${m.p.length} பதிகங்கள் · ${m.p.reduce((a,p)=>a+p.s.length,0)} பாடல்கள்</p></div>
+  <ul class="list">${m.p.map((p,i)=>`<li><a href="#m${mi+1}-p${i+1}"><span class="badge">${i+1}</span><span><span class="t">${esc(p.t)}</span><span class="d">${p.s.length} பாடல்${plural(p.s.length)}${p.mts.length?' · '+esc(p.mts.join(', ')):''}</span></span>${chev}</a></li>`).join('')}</ul>${foot}`);
+}
+function pathigam(mi,pi){
+  const m=D.m[mi],p=m&&m.p[pi];if(!p)return murai(mi);setNav(false);tools(false);document.title=p.t+' · திருவருட்பா';
+  show(`${crumb([[`#m${mi+1}`,m.t]])}<div class="ph"><span class="kicker">பதிகம் ${pi+1}</span><h1>${esc(p.t)}</h1><p>${p.s.length} பாடல்${plural(p.s.length)} · பாடல் எண் ${p.s[0][0]}${p.s.length>1?'–'+p.s[p.s.length-1][0]:''}</p>${p.mts.map(t=>`<span class="mtr">${esc(t)}</span> `).join('')}</div>
+  <div class="modes"><a class="pri" href="#s${p.s[0][0]}">ஒவ்வொரு பாடலாக</a><a href="#m${mi+1}-p${pi+1}-all">முழுப் பதிகமாக</a></div>
+  <ul class="list">${p.s.map((s,i)=>`<li><a href="#s${s[0]}"><span class="badge">${i+1}</span><span class="x">${esc(txt(s[2][0]||''))}</span><span class="sn sm">${s[0]}</span></a></li>`).join('')}</ul>${foot}`);
+}
+function song(n){
+  const s=S[n-1];if(!s)return home();cur=n;store.set('last',n);tools(false);
+  const m=D.m[s.mi],p=m.p[s.pi];document.title=`பாடல் ${n} · ${p.t}`;
+  const gl=+(new URLSearchParams(location.hash.split('?')[1]||'').get('l')||0);
+  const numbered=s.l.some(l=>l.includes('\t'));
+  show(`${crumb([[`#m${s.mi+1}`,m.t],[`#m${s.mi+1}-p${s.pi+1}`,p.t]])}${vm(p,'one',n)}
+  <article class="song" id="song"><div class="sh"><span class="sn">${n}</span><div><h2>${esc(p.t)}</h2><p>${esc(m.t)} · பதிகத்தில் ${s.si+1} / ${p.s.length}</p>${metre(s)?`<span class="mtr">${esc(metre(s))}</span>`:''}</div></div>
+  ${s.si==0?`<p class="tcm">${TCM}</p>`:''}${s.lb?s.lb.map(x=>`<p class="slab">${esc(x)}</p>`).join(''):''}
+  ${numbered&&s.l.length>40?`<form class="goln" id="goln"><label for="gli">வரி எண்</label><input id="gli" type="number" inputmode="numeric" min="1" max="${s.l.filter(Boolean).length}"><button>செல்</button></form>`:''}
+  ${verseHtml(s.l)}${s.si==p.s.length-1?`<p class="tcm end">${TCM}</p>`:''}${lampSvg}
+  <div class="pos"><span>பாடல் ${n} / ${S.length}</span><a href="#m${s.mi+1}-p${s.pi+1}-all" data-w="${n}">முழுப் பதிகமாகப் படிக்க ›</a></div></article>
+  <div class="acts">
+    <button data-a="fav" aria-pressed="${favs.has(n)}"><svg class="i" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>பிடித்தவை</span></button>
+    <button data-a="copy"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>நகலெடு</span></button>
+    <a data-a="wa" href="https://wa.me/?text=${encodeURIComponent(songText(s,12))}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg><span>WhatsApp</span></a>
+    <button data-a="img"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg><span>படமாக</span></button>
+  </div>${foot}`);
+  main.querySelector('.acts').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+    if(a=='fav'){favs.has(n)?favs.delete(n):favs.add(n);saveFavs();b.setAttribute('aria-pressed',favs.has(n));toast(favs.has(n)?'பிடித்தவையில் சேர்க்கப்பட்டது':'பிடித்தவையிலிருந்து நீக்கப்பட்டது')}
+    else if(a=='copy')copySong(s);else if(a=='img')saveCard(s,b)};
+  setNav(true);$('prev').disabled=n<=1;$('next').disabled=n>=S.length;$('list').onclick=()=>location.hash=`#m${s.mi+1}-p${s.pi+1}`;
+  swipe($('song'));
+  const gf=$('goln');if(gf)gf.onsubmit=e=>{e.preventDefault();const k=parseInt($('gli').value,10);const el=main.querySelector(`.verse .ln[data-k="${k}"]`);if(el){main.querySelectorAll('.ln.hit').forEach(x=>x.classList.remove('hit'));el.classList.add('hit');el.scrollIntoView({block:'center'});$('gli').blur()}};
+  main.querySelectorAll('[data-w]').forEach(a=>a.onclick=()=>{wantW=n});main.querySelector('.vm [data-m=all]').onclick=()=>{wantW=n};
+}
+/* குரு வணக்கம் — transcribed from Prasanna's pages. Block types:
+   v: verse {l:[lines], n:number label}, a: attribution, h: heading, s: sub heading (centred, small),
+   k: kirtanai line {t, r: refrain}, lab: section label (பல்லவி etc), ref: song reference label, c: centred closing lines */
+const GURU=[
+ {v:['பத்தி கடலே சிவஞான பதியே என்நற் பாக்கியமே','முத்திக்கு அரசே இராமலிங்க முனியே மோன முழுப்பொருளே','பித்தில் கிடந்தே அறிவுஅழிந்த பேயேன் உன்தாள் பெறல் அன்றோ','சித்தி வளாகத் திருமடத்தில் திகழும் தெய்வ திருவிளக்கே.']},
+ {v:['பத்திவரும் பழவினைகள் பறந்தோடு மூலமலப் பகுதி மாயும்','புத்திவரும் புலைகொலைகள் புறம்போகும் ஆனந்தம் பொங்கும் சாந்த','முத்திவரும் அழியா நல் மோக்கமுறும் முதுகடல்சூழ் உலகில் எல்லாச்','சித்திவரும் இராமலிங்க தேசிகன்தன் அருட்பாவைச் சிந்திப் போர்க்கே.']},
+ {v:['பொன்னாலே சூழுலகம் புகழுகின்ற இராமலிங்கப் புனிதஞான','மன்னாலே வாய்மலர்ந்த மன்அருட்பா மாமுறையை மகிழ்வினோடு','சொன்னாலே நாவினிக்கும் கேட்டாலே உளம் இனிக்குந் துதித்த பேர்க்கு','முன்னாலே செய்தவினை முற்றொழிந்து கைகூடும் மோக்கந்தானே']},
+ {v:['வாராத வல்வினை நோய் வந்தாலும் வன்மையொடு','சேராத பாவமெல்லாம் சேர்ந்தாலும்-தீராது என்று ஆர்','சொன்னர் எங்கள்அருட் பிரகாசப் பெருமான்','பேர் சொன்னாற் போமே பிணி']},
+ {a:'("சற்குரு துதிகள்" என்னும் "வள்ளலார் தோத்திர திரட்டு" - கூடலூர் சிவ துரைசாமி தேசிகர்)'},
+ {v:['தண்ணீர் விளக்கெரித்த தன்மைபோன் மாந்தர்கள் தம்','உண்ணீர் சிவம் விளங்க ஓங்குவிக்கும் – கண் மணியாம்','நங்கள் இராமலிங்கன் நல்ல அருட் பாமுறையைத்','துங்கமுற மாணா தொழு.']},
+ {a:'(சிதம்பர சுவாமிகள்)'},
+ {v:['பராபரம் கோதகலும் அநாமயம் போதநிலை','பகாநலம் வாதம் அறு சுகோதயம் பாதிதம்இல்','நிராமயம் காரகம் அதுஇலாத சஞ்சீவிதநல்','நிராசை கொண்டாருடைய நிகேதனம் சூதமுறல்','வராத இன்பார எனை முனாளில் வந்தே யருளி','மகா பலஞ் சேரவருள் விராவு செம்பாத நம!','இரா மலிந்தார் மனதின் இராத சந்தோட நம!','இராமலிங் காயநம! இராமலிங் காயநம!']},
+ {a:'(தொழுவூர் வேலாயுத முதலியார்)'},
+ {v:['வாய் மணக்குற மனம் எலாம் மணக்க','வையம் வானகம் மற்றுள மணக்கத்','தூய்மணத்த மா மறை முடி மணக்கத்','தூய வாகாமத் தொல் சிர மணக்கத்','தாய் மணக்குறுங் கருணையினாய் என்','தலை மணக்குற தரித்த பூங் கழல்கள்','ஏய் மணத்த சண்முக சிவ குருவோம்','இராமலிங்க ஓம் சிவாய சற் குருவோம்']},
+ {a:'(தொழுவூர் வேலாயுதனார் வள்ளலார் மீது பாடிய "அருணாம மந்திராமிர்தம்")'},
+ {h:'திவ்விய பாதார்ச்சனைக் கீர்த்தனைகள்'},
+ {s:'(ச. மு. கந்தசாமி பிள்ளை)'},
+ {lab:'பல்லவி'},
+ {k:[{t:'இராமலிங்க தேவா - இராமலிங்கு வாவா'}]},
+ {lab:'அநுபல்லவி'},
+ {k:[{t:'தராதரம் பாராமல் இந்தத் தரைத் தலம் பராவ வந்த',r:'- இராம'}]},
+ {lab:'சரணங்கள்'},
+ {k:[{t:'ஈடணை அற்ற விடை – இடமரற் குற்ற விடை'},{t:'நாடினர் தமக்கு இருள் – நாடிலை என அருள்',r:'- இராம'}]},
+ {k:[{t:'மேலைப் பாலினிற் தலம் – மேவிப் பாலினிற் பலம்'},{t:'சாலப் பிறப்பை வெல்லும் – சாதக மெனச் சொல்லும்',r:'- இராம'}]},
+ {k:[{t:'திரயோ தச நிலை – தெரிவே மருள் இலை'},{t:'திகழ்நவ நல மன்னும் – திருநட நில மென்னும்',r:'- இராம'}]},
+ {k:[{t:'மலப் பிணியுறும் ஆக்கை – மாளாத வகை தீக்கை'},{t:'பலப் படநாயே முய்யும் – படித் திருவருள் செய்யும்',r:'- இராம'}]},
+ {k:[{t:'மரு இரு வினைஒன்றாய் - மலபரி பாக நன்றாய்'},{t:'வர அருள் நலஞ்சேர - மரண ஜனனந் தீர',r:'- இராம'}]},
+ {k:[{t:'ஜாதி பேத முன்னும் - சழக்கை விட்டிடப் பன்னும்'},{t:'நீதி அறிந்தும் இன்னும் - நெறி நிலா எங்கள் முன்னும்',r:'- இராம'}]},
+ {k:[{t:'வடல் வெளியினில் சித்தி - வழங்கிடு மென நத்தி'},{t:'இடர் இன்றித் துதித்திரும் - என்றுரை செய் சற்குரு',r:'- இராம'}]},
+ {k:[{t:'தூலமழியாச் சுத்த – ஜோதிநாத சித்த'},{t:'கோலமடைந்து சூழ – கோதில் அருளால் வாழ'}]},
+ {k:[{t:'இராமலிங்க தேவா - இராமலிங்கு வாவா'}]},
+ {a:'(ச மு கந்தசாமி பிள்ளை)'},
+ {v:['தாய்மலர்ந்த பெருங்கருணை தத்துவனார் எங்கள்','சனிப்பிறப்பை ஒறுத்து வினைத் தனித்தொடக்கை அறுக்க','ஏய்மலர்ந்த கருணை திருமேனி கொண்ட காலத்து','எண்தோளோ இருதோளோ முக்கண்ணோ இருமை','ஆய்மலர்ந்த அருட்கண்ணோ நாமம் எழுத்து ஐந்தோ அன்றி','அருள் இராமலிங்க அற்புதப் பொற் பெயரோ','வாய்மலர்ந்த ஈரிரண்டு-மறையோ மூவிரண்டு-மாமுறையோ','வகுத்துரையீர் மயக்கொழி மாத வரே.'],n:'1'},
+ {v:['அகத்தியனோ வான்மிகியோ ஆதிசேடன் தானோ','மகத்துவாம் சம்பந்த வள்ளலோ - இகத்தில்','சச்சிதா னந்தத்தின் தண்ணளியோ என்னென்பேன்','மெச்சு மதி இராமலிங்க வேள்.'],n:'2'},
+ {c:['திருஅருட்பிரகாச வள்ளலார் திருவடி வாழ்க!']},
+ {h:'திருஅருட்பிரகாச வள்ளலார் மீது கூடலூர் சிவ துரைசாமி தேசிகர் அருளிச்செய்த "வருகைப் பதிகம்".'},
+ {s:'இராமலிங்காய நம'},{s:'திருச்சிற்றம்பலம்'},
+ {v:['உலகம் தழைக்க வந்துஉதித்த உருவே வருக! ஓதாதே','உற்றகலைகள் அனைத்தினையும் உணர்ந்தோய் வருக! ஒன்றுஇரண்டு அற்று','இலகும் பரமானந்த சுக இயல்பே வருக! இம்பர் தமை','இறவாக் கதியில் ஏற்றுகின்ற இறையே வருக! என்போல்வார்','கலகம் தவிர்த்து கதியளிக்கும் கண்ணே வருக! கண்ணிறைந்த','களிப்பே களிப்பில் ஊறுகின்ற கனிவே வருக! கலைமதிதோய்','வலகம் செறிந்த வடற்பதியின் வாழ்வே வருக! இராமலிங்க','வள்ளல் எனும் ஓர் மாணிக்க மணியே வருக வருகவே!'],n:'1'},
+ {v:['வெளியில் சிறந்த சுத்தபர வெளியே வருக! வெம் மலமாம்','வெய்ய திமிரம் ஒழிக்க வரு விளக்கே வருக! வேதாந்தத்','தளியிற் சிறந்த மௌந அறுந் தருவே வருக! சன்மார்க்கம்','தழைக்க உலகில் அவதரித்த தலைவா வருக! சமநிலையாம்','அளியில் சிறந்த பெருங் கருணை அப்பா வருக! ஆப்த ரெலாம்','அண்ணிப் பரவும் புண்ணிய மெய் அருளே வருக! வதி நலம்சேர்','வளியிற் சிறந்த வடற் பதியின் வாழ்வே வருக! இராமலிங்க','வள்ளல் எனும் ஓர் மாணிக்க மணியே வருக வருகவே!'],n:'2'},
+ {v:['கருணை நிறைந்து வழியும் அருட்கடலே வருக! கற்பகத்தில்','காய்ந்து முதிர்ந்து பழுத்த நறும் கனியே வருக! கருதுகிற்போர்','இருணை யுறவே எரிவிளக்காம் இறையே வருக! எழுமை யினும்','இம்மை அம்மைப் பய னளிக்கும் எந்தாய் வருக! இடைசெயும் ஓர்','மரணந் தவிர்த்து வாழ்வளிக்கும் மருந்தே வருக! என் இதய','மலரை மலர்த்தும் வான்சுடரே செம் மணியே வருக! வழுத்த அறிதாம்','வருண நிறைந்த வடற் பதியின் வாழ்வே வருக! இராமலிங்க','வள்ளல் எனும் ஓர் மாணிக்க மணியே வருக வருகவே!'],n:'3'},
+ {v:['வேதமுடிவில் விளங்கும் அருள் விளக்கே வருக! மெய்ஞ்ஞான','வீட்டின் பயனாய் ஓங்குகின்ற விருந்தே வருக! விளங்கு பர','போத மயமாய் ஓங்கும் உயர் பொருப்பே வருக! ஆனந்தம்','பொங்கி ததும்பி வழியும் அருட்புனலே வருக! பூரணமாய்','ஏதம் அகன்றார் உள்ளகத்தில் இருள்போய் வருக! இதம் அகிதம்','இரண்டு கடந்த இறுதி சுகம் ஈவோய் வருக! எஞ்ஞான்றும்','வாதம் அகன்ற வடற்பதியின் வாழ்வே வருக! இராமலிங்க','வள்ளல் எனும் ஓர் மாணிக்க மணியே வருக வருகவே!'],n:'4'},
+ {v:['செப்பும் சடாந்த நிலை முழுதும் தெரித்தோய் வருக! திரிவித மாம்','தீக்கை உடையார் பரவும் அருட்செல்வா வருக! செக தலத்தில்','ஒப்பும் உயர்வும் நீத்த பர உருவே வருக! ஒற்றியிலே','உவட்ட அமுதம் உண்டு உவக்கும் உணர்வே வருக! உரு பசியாம்','வெப்பும் தவிர்த்து சுக மளிக்கும் விபுவே வருக! விண்ணோரும்','வேண்டிப் பரவும் ஒரு தெய்வ வெளியே வருக! விழுமியர் தம்','வைப்பென்று இலகும் வடற்பதியின் வாழ்வே வருக! இராமலிங்க','வள்ளல் எனும் ஓர் மாணிக்க மணியே வருக வருகவே!'],n:'5'},
+ {v:['பத்தி சுவைக்கும் உயர்ஞானப் பழமே வருக! பரவுகிற்போர்','பந்தம் தொலைக்க வந்த குரு பரனே வருக! பழிச் சரிதாம்','சித்தி நிலைகள் பலபுரிந்த சிவமே வருக! முத் தேக','திறம்பெற்று அழியாது ஓங்கு அருட் செல்வா வருக! சிவயோக','முத்திநிலையாம் சோபான மொழிவோய் வருக! முழுதுணர்ந்த','முனிவர் அகத்தும் புறத்தும் ஒளிர் முத்தே வருக! மூவாசை','மத்தர் அறியா வடற்பதியின் வாழ்வே வருக! இராமலிங்க','வள்ளல் எனும் ஓர் மாணிக்க மணியே வருக வருகவே!'],n:'6'},
+ {v:['ஓடும் பொருளும் ஒன்று எனக் கண்டு உவப்போய் வருக! ஓங்காரத்து','உண்மை அறிந்த யோகியர் தம் உளவே வருக! உவப்புடனே','பாடும் தொழிலை மேற்கொண்ட பதியே வருக! பதிநிலையிப்','பாரில் உரைக்க அவதரித்த பண்பே வருக! பரிவுடனே','கூடும் அடியார் குழு அமர்ந்த குருவே வருக! குணமெனும் ஓர்','குன்றில் விளங்கும் எமது குலக் கொழுந்தே வருக! குவலயத்தில்','வாடும் தகவுஇல் வடற்பதியின் வாழ்வே வருக! இராமலிங்க','வள்ளல் எனும் ஓர் மாணிக்க மணியே வருக வருகவே!'],n:'7'},
+ {v:['பாசக் கிழங்கை பறித்தெடுக்கும் பரசே வருக! பழவடியார்','பகரும் வேத ராசியமாம் பண்ணே வருக! பவப் பிணியை','நாசம் புரிந்து நலம் அளிக்கும் நட்பே வருக! நாதாந்த','நடனம் காணும் திறல் அளித்த நாதா வருக! நதிமதியம்','வீசும் சடையோன் அருள்வடிவாம் வித்தே வருக! விய னிலத்தில்','விருப்பும் வெறுப்பும் அற்ற சுக விழைவே வருக! விளம்பு பல','வாச நிறந்த வடற்பதியின் வாழ்வே வருக! இராமலிங்க','வள்ளல் எனும் ஓர் மாணிக்க மணியே வருக வருகவே!'],n:'8'},
+ {v:['கண்டால் இனிக்கும் அதிமதுர கனியே வருக! காதலித்தோர்','கன்றங் கழியக் கண்களிக்கும் களிப்பே வருக! கடவுளர் தன்','தொண்டால் யாவும் வருமென்றே சொல்வோய் வருக! துரிய பரஞ்','ஜோதி நிலையைக் காட்ட வந்த துரையே வருக! சூக்குமத்தை','விண்டால் அனைத்தும் விளங்கும் என விரிப்போய் வருக! விண்ணோரும்','வேண்டும் பரமானந்த சுக விளைவே வருக! வியன்பொழிலில்','வண்டார் வலஞ்சூழ் வடற்பதியின் வாழ்வே வருக! இராமலிங்க','வள்ளல் எனும் ஓர் மாணிக்க மணியே வருக வருகவே!'],n:'9'},
+ {v:['சாகாக் கல்வி கரைகண்ட சதுரா வருக! சாந்த மெனும்','தவளக் கலையை உடுத்து அமர்ந்த தலைவா வருக! சற்குணர்க்கே','வேகாக் காலை விளம்ப வந்த விபுவே வருக! வெறி விலக்காம்','வெண்பா உரைத்த தமிழ்த் தலைமை வேந்தே வருக! விய னிலத்தில்','பாகார் மொழியார் பற்று அறுத்த பரமே வருக! பத்திதனைப்','பாரில் எவர்க்கும் பட விரிக்கும் பாங்கே வருக! பல்காலும்','வாகார் தெய்வ வடற்பதியின் வாழ்வே வருக! இராமலிங்க','வள்ளல் எனும் ஓர் மாணிக்க மணியே வருக வருகவே!'],n:'10'},
+ {a:'- கூடலூர் சிவ துரைசாமி தேசிகர்'},
+ {ref:'#6-110-55 ஆறாம் திருமுறை / தனித் திருஅலங்கல்'},
+ {v:['குற்றம் புரிதல் எனக்கியல்பே குணமாக் கொள்ளல் உனக்கியல்பே','சிற்றம் பலவா இனிச்சிறியேன் செப்பும் முகமன் யாதுளது','தெற்றென் றடியேன் சிந்தைதனைத் தெளிவித் தச்சந் துயர்தீர்த்தே','இற்றைப் பொழுதே அருட்சோதி ஈக தருணம் இதுவாமே.']},
+ {ref:'#6-110-54 ஆறாம் திருமுறை / தனித் திருஅலங்கல்'},
+ {v:['திரு நிலைத்து நல் அருளொடும் அன்பொடும் சிறப்பொடும் செழித்தோங்க','உருநிலைத் திவண் மகிழ்வொடு வாழ்வுற உவந்து நின் அருள் செய்வாய்','இரு நிலத்தவர் இன்புறத் திருவருள் இயல் வடிவொடு மன்றில்','குரு நிலைத்த சற்குரு எனும் இறைவ நின் குரை கழற் பதம் போற்றி.']},
+ {ref:'#6-013-20 ஆறாம் திருமுறை / திருவருள் விழைதல்'},
+ {v:['வந்தருள் புரிக விரைந்து இது தருணம் மாமணி மன்றிலே ஞான','சுந்தர வடிவச் சோதியாய் விளங்கும் சுத்த சன்மார்க்க சற் குருவே','தந்தருள் புரிக வரம் எலாம் வல்ல தனிஅருட் சோதியை எனது','சிந்தையில் புணர்ப்பித்து என்னொடுங் கலந்தே செய்வித் தருள்க செய் வகையே']},
+ {ref:'#6-150 ஆறாம் திருமுறை / ஜோதி ஜோதி'},
+ {v:['ஜோதி ஜோதி ஜோதி சுயஞ் ஜோதி ஜோதி ஜோதி பரஞ்','ஜோதி ஜோதி ஜோதி அருட் ஜோதி ஜோதி ஜோதி சிவம்.','வாமஜோதி சோமஜோதி வானஜோதி ஞானஜோதி','மாகஜோதி யோகஜோதி வாதஜோதி நாதஜோதி','ஏமஜோதி வியோமஜோதி ஏறுஜோதி வீறுஜோதி','ஏகஜோதி ஏகஜோதி ஏகஜோதி ஏகஜோதி','ஆதிநீதி வேதனே ஆடல்நீடு பாதனே','வாதிஞான போதனே வாழ்க வாழ்க நாதனே.'],n:'2)'},
+ {ref:'#6-085-10 ஆறாம் திருமுறை / திருவருட்பேறு'},
+ {v:['வாழி எனைத் தூக்கி வைத்த கர தலங்கள்','வாழி எலாம் வல்ல மணி மன்றம்','வாழி நடம் வாழி அருட்ஜோதி','வாழி நடராசன்','வாழி சிவ ஞான வழி'],n:'3)'},
+ {ref:'#6-095-10 ஆறாம் திருமுறை / பேரருள் வாய்மையை வியத்தல்'},
+ {v:['வாழி என் ஆண்டவன்','வாழி எங்கோன் அருள் வாய்மை என்றும்','வாழி எம் மான்புகழ்','வாழி என் நாதன் மலர்ப் பதங்கள்','வாழி மெய்ச் சுத்தசன் மார்க்கப் பெருநெறி மாண்புகொண்டு','வாழி இவ் வையமும் வானமும் மற்றவும் வாழியவே']},
+ {c:['அருட்பெருஞ்ஜோதி அருட்பெருஞ்ஜோதி','தனிப்பெருங்கருணை அருட்பெருஞ்ஜோதி','','திருவருட் பிரகாச வள்ளலார் திவ்ய திருவடிகளே','சரணம் ! சரணம் ! சரணம் !','','எல்லா உயிர்களும் இன்புற்று வாழ்க !','வள்ளல் மலரடி வாழ்க வாழ்க !']}
+];
+function guru(){
+  setNav(false);tools(false);document.title='குரு வணக்கம் · திருவருட்பா';
+  const B=b=>{
+    if(b.v)return `<div class="gv">${b.n?`<span class="vn">${esc(b.n)}</span>`:''}<p class="verse">${b.v.map(l=>`<span class="ln">${esc(l)}</span>`).join('')}</p></div>`;
+    if(b.a)return `<p class="gattr">${esc(b.a)}</p><div class="gsep" aria-hidden="true"></div>`;
+    if(b.h)return `<h3 class="gh">${esc(b.h)}</h3>`;
+    if(b.s)return `<p class="gs">${esc(b.s)}</p>`;
+    if(b.lab)return `<p class="glab">${esc(b.lab)}</p>`;
+    if(b.k)return `<div class="gk">${b.k.map(x=>`<p><span>${esc(x.t)}</span>${x.r?`<em>${esc(x.r)}</em>`:''}</p>`).join('')}</div>`;
+    if(b.ref)return `<p class="gref">${esc(b.ref)}</p>`;
+    if(b.c)return `<div class="gc">${b.c.map(l=>l?`<span>${esc(l)}</span>`:'<br>').join('')}</div>`;
+    return '';};
+  show(`${crumb([])}<article class="song guru"><div class="shead"><h2 class="gt">குரு வணக்கம்</h2></div>${GURU.map(B).join('')}${lampSvg}</article>${foot}`);
+}
+
+const THANKS={lead:'திருவருட்பா முதற்பதிப்பினில் தொண்டாற்றிய அன்பர்களைப் போற்றி வணங்குகிறோம்.',groups:[
+ {t:'(ஒன்று முதல் நான்கு திருமுறைகள்)',n:['“உபய கலாநிதிப் பெரும் புலவர்” தொழுவூர் திரு. வேலாயுத முதலியார்','இறுக்கம் திரு. இரத்தின முதலியார்','சிவானந்தபுரம் திரு. செல்வராய முதலியார்','புதுவை திரு. வேலு முதலியார்']},
+ {t:'ஐந்தாம் திருமுறை',n:['“உபய கலாநிதிப் பெரும் புலவர்” தொழுவூர் திரு. வேலாயுத முதலியார்','மயிலை சிக்கிட்டி திரு. சோமசுந்தர செட்டியார்']},
+ {t:'ஆறாம் திருமுறை',n:['வேலூர் திரு. பத்மநாப முதலியார்','பெங்களூரு திரு இராகவலு நாயக்கர்','சோடசாவதானம் திரு தி க சுப்பராய செட்டியார்','திரிசிரபுரம் திரு ம லோகநாத செட்டியார்']}]};
+function thanks(){
+  setNav(false);tools(false);document.title='நன்றி · திருவருட்பா';
+  show(`${crumb([])}<article class="song thanks"><div class="shead"><span class="no ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></span><h2>நன்றி</h2></div>
+  <p class="tlead">${esc(THANKS.lead)}</p>
+  ${THANKS.groups.map(g=>`<section><h3>${esc(g.t)}</h3>${g.n.map(x=>`<p>${esc(x)}</p>`).join('')}</section>`).join('')}${lampSvg}</article>${foot}`);
+}
+const VARALARU=[{"h":["காப்பு"],"s":["திருச்சிற்றம்பலம்"],"m":["அறுசீர்க் கழிநெடிலடி ஆசிரிய விருத்தம்"],"l":["ஒருகோட்டுச் சிவகளிற்றை உம்பர்சிறை ஒழித்தொளிர் வைஞ்ஞாங்கர் ஏந்தித்","திருகோட்டு நம்பியைஆ ளுடையானை உயடையாளைச் செல்வக் காழி","வருகோட்டு மாமருந்தை வாகீச அமுதைவன் தொண்ட வாழ்வை","மருகோட்டு வயல்வாத வூரரசைத் தண்டிதனை வழுத்தல் செய்வாம்."],"no":"1"},{"h":["குரு தோத்திரம்"],"m":["எண்சீரடி ஆசிரிய விருத்தம்"],"l":["சோமசிங் காரநாம! தூயசந் தோடநம!","\tசூழுறும் வேதமுடி சூடரும் பாதநம!","காமசங் காரநம! காதலன் பாருமவர்","\tகாதலின் காறுமமர் காசினன் பாதநம!","நாமமங் கோதினர்கள் நாசமின் றாகியுப","\tநாடரும் வீடுதரு ஞானசெம் பாதநம!","ராமிபங் காளநம! நானுயும் வாறுவரு","\tஇராமலிங் காயநம! இராமலிங் காயநம!"],"no":"1"},{"n":["*இராமல் - இங்கு - ஆய - நம என்று பிரித்துப் பொருள் கொள்க."],"l":["பராபரம் கோதகலும் அநாமயம் போதநிலை","\tபகாநலம் வதமாறு சுகோதயம் பாதிதமில்","நிராமயங் காரகம திலாதசஞ் சீவிதநல்","\tநிராசைகொண் டாருடைய நிகேதனஞ் சூதமுறல்","வராதஇன் பாரவெனை முனாளில்வந் தேயருளி","\tமகாபலஞ் சேரவருள் விராவுசெம் பாதநம!","இராமலிந் தார்மனதின் இராதசந் தோடநம!","\t*இராமலிங் காயநம! இராமலிங் காயநம!"],"no":"2"},{"h":["அவை அடக்கம்"],"s":["சொல்லத் துணிந்துவிட்டேன்"],"m":["அறுசீரடி ஆசிரிய விருத்தம்"],"l":["தன்நிகரும் பெருங்கருணை அருட்பிரகா சப்பெருமான் சந்நி தானம்","மன்அருளை விழைஅன்பர் சிலர்அருட்பா வரலாறும் மற்றும் ஈண்டிந்","நன்னிதிதான் வெளிவந்த வாருஉரைக் குதிஎன்ன நகைநா ணாதிங்","கென்அறியா மையைவிரிப்பேன் இயைந்தனன்உய் வுண்டாஎன் இச்சையாலே."],"no":"1"},{"h":["நூல்","சோழநாடு"],"s":["(சோழ நாட்டின் பெருமை)"],"l":["மணிகொழிக்குங் கல்லோல மாக்கடலை முகந்துண்டு","பிணிதவிர்க்கத் தலைப்பெயலும் பெய்யாத காலத்தும்","தணிவில்வளந் தருபொன்னித் தடம்புனல்சூழ்ந் தகன்கடைவாய்","மணிமுழக்கங் கேட்டறியா வளநாடு சோணாட்டில்."],"no":"1"},{"h":["திருத்தில்லை"],"s":["(அருட்பொதுவின் அருமை)"],"l":["நீர்பூத்தப் பிறைக்கொழுந்து நின்றவிர்செஞ் சடைக்காட்டின்","ஏர்பூத்த பவளமலை இமையம் அருள் பசுங்கொடியும்","நார்பூத்த பன்னகமும் அடுபுலியும் நலன் ஓங்கச்","சீர்பூத்த பொதுவுஉடைய திருத்தியலைப் பதிஒருசார்."],"no":"2"},{"h":["தெய்வ மருதூர்"],"s":["(தெய்வ மருதூரின் சீர்மை)"],"l":["ஐந்திணைசேர் அகத்தமிழின் துறைநுகர்ந்து புறத்துறையின்","வந்தபொருள் அவைகொண்டு செய்வனசெய் மாண்பினவாம்","நந்தல்இலா ஆக்கத்து நாற்குடியும் தழைத்தோங்கும்","கொந்தவிழ்ப்பூந் தண்மருதக் குலமருதூரா மருதூர்."],"no":"3"},{"h":["பெற்றோர்"],"s":["(இல்லறத்தோர் இனிமை)"],"l":["இராமையன் மருவாமை இராமைய னிராமையன்","அராமுடிப்பூ மணந்தபுகழ் அருங்கருணீ கக்குலத்தோன்","பராவுவட மீன்கற்பிற் சின்னம்மை சின்னம்மைப்","பொராவண்ணந் துணைகொண்டு பொதுநீக்கி அறம்புரந்தான்."],"no":"4"},{"s":["(கைலை மலை என வாழ்ந்தனர்)"],"l":["தூய்மையால் உயர்தவத்தால் துருவம்உறீஇ இருத்தலினான்","வாய்மையால் வடகைலை எனஓங்கி வாழ்நாளில்","சேய்மையாத் தனைப்பிரிந்திங் கெமைத்தெரியாச் சிறியோமை","நோய்மைஒ வுறவண்மை இன்பத்து நுழைவிப்பான்."],"no":"5"},{"h":["அவதார நோக்கம்"],"s":["(அவதார காலம் நெருங்கியது)"],"l":["மறைவிளங்க ஆகமவாய் மைகள்விளங்கச் சைவநெறித்","துறைவிளங்க வடகலையுந் தென்தமிழுந் துணிபொருளின்","நிறைவிளங்க நீடுயிர்கள் நெறிவிளங்க நிலைவிளங்கப்","பொறைவிளங்க பொய்புகுதா தேழையோம் புலம்விளங்க."],"no":"6"},{"s":["(கருணை வெள்ளம் பெருகுகின்றது)"],"l":["விடையுகைக்குந் தான்தோன்றி விரித்துக்காட் டியாமெய்ம்மை","நடையுகக்கக் காட்டியுங்கா ணார்காண நாலாம்பொய்க்","கடையுகத்திற் கண்கூடாய் நிலைகாட்டப் பெருங்கருணை","மடையுடைந்து மயற்கட்டின் மயங்காமே வெளிகாட்டி."],"no":"7"},{"s":["(திருவுளம் கொண்டிடுதல்)"],"l":["அறங்காட்டுந் துறைகாட்டி அறுசமயத் தவரவர்க்குந்","திறங்கட்டிச் சிவங்காட்டிச் சித்திமுத்தித் திருக்காட்டிப்","புறங்காட்டிற் பொய்யுடலை வையாமெய்ப் புலங்காட்டி","மறங்காட்டேன் மனக்காட்டை வளராமே மதிகாட்ட."],"no":"8"},{"s":["(நாத்திகர்க்கும் அன்பு செய்தல்)"],"l":["தவநெறியுந் தவப்பயனுஞ் சார்பும்சார் புணர்பொருளுஞ்","சிவனருளும் அருட்பயனுந் தேர்ந்தனர்தேர்ந் ததும்உணரா","தவநெறியிற் புக்குழன்றங் கசதிஆ டுறாம் அறிவில்","பவநெறிநாத் திகரும்உயப் பரிந்தருளின் இயல்காட்டி."],"no":"9"},{"s":["(உதயம் செய்திட உவந்தமை)"],"l":["சன்மார்க்கத் தவர்யாருந் தனிவிரும்பும் நிலைவிரும்பும்","பன்மார்க்கத் தவர்யாரும் பற்றும் ஒரு பற்றாகி","என்மார்க்கத் தவர்களுநா டரியபழம் பொருள்எளியேன்","துன்மார்க்கத் தவம்போக்கித் தவமாக்கத் துணிந்தருளி."],"no":"10"},{"s":["(வெளிப்படும் காலம் விரைந்திடல்)"],"l":["பொய்யோடப் பொய்யோடாப் புறநிலைகள் புலம்போட","மெய்யோடா வைதிகச்செம் மொழிஒன்றான் வெய்யமல","மையோட மையோடு மனமோட மலிபிறவி","ஐயோடும் இறப்போட அருளொடு கண்ணோடி."],"no":"11"},{"s":["(அன்பே உருக்கொண்டிடல்)"],"l":["போக்குவர வில்லது புறங்கீழ்மேல் உள்நடுசார்","பாக்கும்இடை அறஇருந்த அதிசூக்கத் தொருதனிமை","நோக்கருநோக் குணர்வருளான் நோக்குறஎட் டுருவாதி","தாக்கருதாக் குறஅன்று கொண்டதொரு தகைமைஎன."],"no":"12"},{"s":["(அவதாரம் செய்தமை)"],"l":["ஊரொடுபேர் உருஒன்றும் இல்லாத ஒப்பில்உணர்","வோர்உருஈர் உருமுக்கண் நால்இருதோள் ஐந்துமுகங்","கார்உறுகண் டமும்ஆறு கவர்சடையு மறைத்தருளி","ஏர்உறவந் தெழுந்துவோ அன்றிஇமை யவர்க்கன்று."],"no":"13"},{"s":["(அவதாரப் பொருண்மை)"],"l":["பொன்நாடு தனைவழங்கப் போர்காட்டி எஃகேந்தி","எந்நாளும் என்ஆளும் எந்தைஆ றிருதோளும்","மன்ஆறு முகமும்ஒளித் துற்றதெனல் அலதுமற்றிங்","கென்ஆவ தன்னார்பால் இருஞ்சேய்மை தனைப்புனைந்து."],"no":"14"},{"s":["(திருமுலைப்பால் உண்டமை)"],"n":["அனில நாள் - விசாக நட்சத்திரம், கன்னி - புரட்டாசி, அறுவைமீன் - சித்திரை நட்சத்திரம்"],"l":["அறுமீனார் முங்களிப்ப அனிலநாள் கொண்டதென","உருகன்னி அறுவைமீன் கொண்டருளி யுலகமெலாம்","பெறுகோல மதுகாட்டி உதயஞ்செய் பிள்ளையார்","வறியோம்பான் முளைஉண்டார் மகிழ்கிந்தனைபான் முலைஉண்டார்."],"no":"15"},{"s":["(திருப்பெயரின் மேன்மை)"],"l":["திருமுகங்கண் டவர்யாரே ஆயினுங்கண் டளவேதீ","தொருவிமயக் கொழிந்தவர்தாஞ் செய்வனவும் முறுவனவும்","தரும்உணர்ச்சி முக்குற்றத் தடையறஆங் குறலானும்","அருள்அன்பின் புறலானும் அல்லல்எலாம் அறலானும்."],"no":"16"},{"s":["(பெரும் பெயரின் பெற்றிமை)"],"l":["பாதகசூ தகங்கள்அறப் பணலானும் பாவணையாய்க்","கோதறுபா வனைக்கெட்டாக் கொள்கைத்தாய் உறலானும்","மேதகுதன் நிலைஆக்கி நிலைப்பயனாகக் குறல்ஆதி","வேதகத்தா னும்பொருள்கொள் வெளிப்படையிற் புலப்படவே."],"no":"17"},{"s":["(திருமேனிக்கு தெய்வப் பெயர் பெற்றமை) - இராமலிங்கம்"],"l":["உருநாமம் இராமலிங்கம் எனக்கொண்டார் ஓங்கருளால்","குருநாம மந்திரமாக் கொண்டுய்ந்தார் உயநினைந்தார்","பெருநாம மந்திரத்தைப் பெற்றிஅறி யார்எல்லாம்","திருநாமம் இதுபிள்ளைத் திருநாமம் என்பாரே."],"no":"18"},{"s":["(வள்ளல் வளர்ந்து ஓங்கியமை)"],"l":["பாசம்எனக் கிடந்தேனைப் பசுஆக்கிப் பருவம்பார்த்","தாசகல உணர்த்திஅருள் ஊட்டம்மை அப்பனுமாம்","பேசரிய பெரியாரைப் பேயுணர்வேன் பேசறியேன்","தேசுவரும் அகவைசிறந் தார்எனவும் சொலஇயைந்தேன்."],"no":"19"},{"s":["(ஓதாது உணர்தல்)"],"l":["மீதானத் துயர்பள்ளி மேவஎமை வைக்கும் எங்கள்","மேதாவைப் பள்ளிவிழைந் தருளிற்றென் றுரைப்பதெவன்","ஓதாமே எமைஎல்லாம் உணர்த்தும்உரு வெளியைஅச்சோ","ஓதாமே உணர்ந்ததென்பார் உணர்கிலார் ஒருவியப்போ."],"no":"20"},{"s":["(திரு ஒற்றியூர் வழிபாடு)"],"l":["அவ்வயின்ஆ ருயிர்கள்முத்தி ஆரும்நெறி அறிவிப்பான்","செவ்விதின்நல் லருள்வலித்த தோதெரியேம் சிறந்துயிர்கள்","உய்வகைஉள் ளிருந்தும்ஒளித் தொற்றிநின்ற படிகாட்டத்","தெய்வஒற்றி நின்றதனைத் திருவருளால் தேற்றியதே."],"no":"21"},{"s":["(திருச்சமூகத்தின் மேன்மை)"],"l":["அறவாழி அந்தணனாய் அருள்பழுத்த தவக்கொழுந்தெவ்","வறமாவ தெனிற்புலவீர் சந்நிதியை அடைந்துள்ளார்","அறமாவ தெல்லாமும் ஒருங்கடையப் பெற்றாரேல்","அறமாவ தெமக்கல்லால் அடிகளுக்கென் அறஞ்சொலுமே."],"no":"22"},{"s":["(தமிழ் வெள்ளம் - அருட்பிரவாகம்)"],"l":["ஆணவத்தி னான்மாழாந் தறிவிழந்து வெம்பிறவிப்","பூணவத்தைப் பட்டுழலும் புன்கண்அறுத் துய்விப்பான்","மாணவத்தை அருளும்மறை விரித்தமணி வாக்கதனால்","பேணவத்தைச் சொரிதமிழ்ச்செம் பிரவாகம் பெருக்குவித்தே."],"no":"23"},{"s":["(கருணை கலந்திட செய்தல்)"],"l":["சிற்றடியேம் பிழைத்தொழும்பைத் திருவுள்ளங்கொண் டகந்தை","முற்றும்ஒழித் தருள்விரவ உபாசனா முறைதெரித்தங்","கற்றம்அற அறிவுருவாய் உருவெளியாய் உருவாகிக்","குற்றம்அறுத் துணர்வூட்டிச் சேணினும்மெய்க் குறிக்கொள்ள."],"no":"24"},{"s":["(தண்ணீர் விளக்கு எரித்தல்)"],"l":["நல்லருளின் இயல்பெளியோம் பெறக்காட்ட நன்னீராற்","செல்லல்இருள் அறவிளக்குங் கெரிவித்துந் தீச்சனன","வல்லபிணி அறுவிக்கும் வகைகாட்டும் படியுடலில்","அல்லல்செயும் பிணிஅனைத்தும் அருண்மொழியா னேஅறுத்தும்."],"no":"25"},{"s":["(இதுவே எமக்கு பாக்கியம்)"],"l":["\"தொடுடைய செவியன்\"எனுந் தொடையால்முன் னாள்எவர்க்கும்","நாடுடைய பொருள்சுட்டி நன்றுவிளக் கியதென்ன","வீடுடைய \"உலகமெலாம் உதிகின்ற\" எனும் தொடையால்","பீடுடைய பொருட்சுட்டிப் பேறெமக்கின் றீதென்றும்."],"no":"26"},{"s":["(ஆயிரம் பெயர் உரைக்கின்றனர்)"],"l":["வேதியாய் மலக்களிம்பை நீக்கிஎமைப் பொன்னக்கும்","வாதியாய் அருள்விழுங்கி மாயாவா தியனாகி","ஜோதியாய் விளையாடும் தோன்றலுக்கோர் ஆயிரம்பேர்","ஓதினார் உணர்வுடைய தொண்டரெலாம் ஒருசிலவர்."],"no":"27"},{"s":["(திருஅருட்பிரகாச வள்ளலார்)"],"l":["தனித்துரைத்த இராமலிங்கத் தனிமறைஆ தரித்துய்ந்தார்","இனித்த அருட் பிரகாச வள்ளல்என இனிதேத்தி","அனித்தமற்றார் சிலஅறவர் அந்தோஎன் போன்மறந்து","மனித்தன்எனக் கொண்டொழிந்தார் மலவாழ்வில் சிலமறவர்."],"no":"28"},{"s":["(யாருக்கு உணர்த்த இயலும்)"],"l":["முலைஉண்ணி மோட்டெருமைப் பாற்கடல்மீன் எனவாழும்","நிலைஉயிர்கள் தமையுடைய பூரணத்துள் நின்றும் அந்தோ","அலைவகன்றார் இலர்துன்பத் தழுங்குகிறா ரறியாமைத்","தலைஇருந்தார் இனம்என்றால் அவர்க்குணர்த்துந் தரம்அன்றே."],"no":"29"},{"s":["(நால்வரின் அற்புதங்கள் வள்ளலாரின் ஆற்புதங்களே)"],"l":["என்பு அணங்காய்க் கற்றூணம் இருங்கடல்நா வாய்ஆகி","முன்புகராம் உண்டமகச் சின்னாட்பின் முருகாய்வந்","தன்புறநல் நரிப்பரியே ஆகவும்அந் தோஅறியார்","தன்பெருமைச் சலம்இன்றிச் சந்துரைப்பார் தடுப்பரிதே."],"no":"30"},{"s":["(பக்குவம் அடைதல் வேண்டும்)"],"l":["ஆருயிர்கள் வினைக்கீடாய் அவ்வவர்கட் கறிவொழுக்கஞ்","சீருறுதெய் வம்சமயம் சிக்கெனவே யாத்தருளால்","தேரும்ஒரு சிவன்பருவம் தோற்றுவதால் திருவருளை","ஒருமதல் லால்வேறென் உரைப்பதியாம் உயர்புலவீர்."],"no":"31"},{"s":["(துரும்பே கடவுளின் தொழில்களை செய்யும்)"],"m":["எழுசீர்க் கழி நெடிலடி ஆசிரிய விருத்தம்"],"l":["அமலனார்க் கீதோர் புகழ்கொலாம் ஆடல் அரியதில் கிளந்தனன் அறியேன்","நிமலசந் நிதிநேர் துரும்பொன்றே நேர்ந்த நேர்ச்சியில் அளவறு சித்திக்","கமம்உறு புத்தி முத்தியுற் றுயிர்கள் கனிவுற இதஞ்செயும் என்றால்","சமரச வேத சன்மார்க்க சங்கச் சாதுளார் பொறுப்பர்என் பிழையே."],"no":"32"},{"s":["(திருஅருட் செயல்)"],"m":["தரவுக் கொச்சகக் கலிப்பா"],"l":["எந்தைஅருட் பிரகாசன் இன்உயிர்கள் தமைத்தேற்றச்","சந்தமுற இனம்ஆடுந் தண்ணருள்ஆ டலைப்போற்றச்","சுந்தரநல் அருள்எடுத்துக் கைதருமேற் தோழுதிறைஞ்சிப்","பந்தவினைத் தொடங்குமயற் படரும்அற மொழிந்துய்வேன்."],"no":"33"},{"s":["(தமிழ் அமுத வெள்ளம்)"],"l":["ஆயஅருள் இறைஎங்கள் அருட்பிரகாசப் பெருமான்","தூயஅரு ளால்பொழிந்த சொல்அமிழ்தாம் தமிழ்ப்பெருக்கு","நேயஅருட் பற்றாகி நிறைமனத்துப் பெரியர்க்கும்","மாயமயக் குழல்என்போன் மறவர்க்கு உள்ளூறுக்கி."],"no":"34"},{"s":["(திருஅருட்பா திருப்பெயர்)"],"l":["அளவாத பேரன்பு சொரிந்தருளை விளைவித்துத்","தளவாகும் நகைக்கயற்கண் தையல்இடங் கொண்டபிரான்","வளமாகும் கழன்மலரோ டிரண்டறுத்து வாழ்விக்கும்","உளவாலே அருட்பாஎன்றோரு நாமம் பூண்டதுவே."],"no":"35"},{"s":["(திருஅருட்பா என்பதன் பொருள்)"],"l":["மருளாலே சிலர்என்போன் மருளாலே மயங்கிஉணர்ந்","தருளாலே உரைத்ததென அருட்பாவின் உரைகொண்டார்","தெருளாதேன் சிந்தைதனைத் தெளிவித்துச் சிவம்ஆக்கும்","அருளாலே உரைத்ததென அருட்பாவின் உரைகொண்டாம்."],"no":"36"},{"s":["(தோத்திரமும் சாத்திரமும் திருஅருட்பாவே)"],"l":["அத்தகைய திருஅருட்பா உபாசனைலீ லைகண்முறைமை","உய்த்தறியச் சோத்தமொடு சாத்திரமா உறுதலினால்","சுத்தமுற எப்பொருளும் விளக்கெழுவாய்த் தொல்எழுத்தை","வைத்தஎழுத் தைந்தின் உண்மை மலர்விக்கும் வாய்மையினால்."],"no":"37"},{"s":["(திருமுறைகள் ஆறு)"],"l":["அறுசமயத் துள்ளாரும் அயலாரும் அவர்அறியப்","பெறுபொருளும் அளவாத பெரும்பொருளுங் காட்டலினால்","உறுதிபெறும் அத்துவா அதன்மேலாய் உறுபொருளை","மறுவறக்காட் டுகையாலு மற்றாறு முறையாக."],"no":"38"},{"s":["(பிரிவும் பிரியாமையும்)"],"l":["பிரிந்துபிரி யாதருளின் பெற்றிமிக்குப் பிணக்கறுமா","தெரிந்துமுறை செய்தருளுஞ் சிறப்பானே திருஅருட்பா","விரிந்துமுறை ஆறெனவே மெய்யருளின் தொடர்பாட்டால்","பரிந்தன்பர் உலகமெலாம் பழிச்சிபுகழ் நிலவியதே."],"no":"39"},{"s":["(ஐந்து திருமுறைகள்)"],"l":["பண்ணிறந்த தமிழ்வேதப் பழம்பனுவல் தொகையஅதன்சீர்","எண்ணிறந்து நின்றனபோல் எண்ணிறந்த தாங்கவற்றுள்","உண்ணிறைந்த கருணையினால் உயிர்க்குறுதி பயப்பமுனங்","கண்ணிறைந்த சுவைமருந்தாம் ஐந்துமுறை கண்டமட்டில்."],"no":"40"},{"s":["(தில்லையில் சேமித்தத் திருமுறைகள் போல)"],"l":["திருநெறிய தமிழாதித் தெய்வமுறை பன்னொன்றும்","ஒருநெறிய மனம்வைத்தார் உருகாறும் திருத்தில்லைக்","கருநெறியங் ககல்விக்கும் கடப்பாளன் கைக்குறியாய்ப்","பெருநெறியர் சேமித்து வைத்திருந்த பெற்றிஎன."],"no":"41"},{"s":["(சன்மார்க்க சங்கத்து சாதுக்கள்)"],"l":["அமலம்அருள் திருஅருட்பா அருண்மரபு தனைக்குறித்துக்","கமைஉறுமா சேமித்து வைத்திருந்த தென்பர்கண்டீர்","எமைஉடையான் எல்லாமும் வல்லஅருட் பிரகாசன்","சமரசவே தச்சன்மார்க் கச்சங்கச் சாதுக்கள்."],"no":"42"},{"s":["(செல்வராயரின் சிறந்த பணி)"],"l":["தந்திருக்கூட் டத்துள்ளான் சதுரையான் பெரியசிவா","னந்தபுர விழைவுடையான் நஞ்செல்வ ராயன்பால்","அந்திஇளம் பிறைஅணியும் அணிமுடியை மறைத்தபிரான்","சுந்தரக்கை சாத்தியவத் திருவேடு தொகுத்தன்றே."],"no":"43"},{"s":["(திருஅருட்பா மகிமை)"],"l":["பண்ணீர்மைச் சுவைமுதிர்ந்த திருப்பனுவல் அருட்பயனைத்","தண்ணீர்என் றோருவெண்பாச் சம்பந்தப் பிரான்வழியில்","தெண்ணீர்த்தென் கூடல்வரும் சிதம்பரமா முனிதெரித்தால்","உண்ணீர்மை ஒன்றுமிலேன் உரைப்பதுஓர் புகழாமே."],"no":"44"},{"s":["(ஆறாவது திருமுறை)"],"m":["கலிநிலைத்துறை"],"l":["ஆறா வதுமுறை ஆரிய னார்தம் அருளானே","வேறோர் சார்சே முற்றன் றெம்வினை விளைபாகம்","தேறாப் பருவந் தேர்ந்தென் றிசினோர் உதுநிற்க","வீறார் மற்றை முறைவெளி வந்தமை விரிசெய்வாம்."],"no":"45"},{"s":["(திருவொற்றியூரில் திருஅருட்பா ஓத்துதல்)"],"m":["தரவு கொச்சகக் கலிப்பா"],"l":["ஆங்கவற்றைச் சிலர்அறிந்தார் அறியாரு மாகப்பின்","ஓங்கருளான் முத்துச்சா மிப்பெயரின் ஓர் உரவன்","தீங்ககல மன்பதைக்குத் திருஒற்றிச் சிவபெருமான்","பாங்கருட்சந் நிதிமுன்னர்ப் பகர்ந்துபத்தி வித்தின்னே."],"no":"46"},{"s":["(யார் பாடியது என தேடியது)"],"l":["அப்பத்தி அன்புமுளைச் சிறிதுபூத் தருள்விரவ","மெய்ப்பத்தி யில்சிலவர் விமலஅருட் பாவிழைந்து","செப்புற்றார் யாவர்எனத் தேடுறுதேட் டங்கண்டு","துப்பற்றார் சிலர்எழுதித் துரிசிற்றார் பரிசுற்றார்."],"no":"47"},{"s":["(திருஅருட்பா அச்சேறுதல்)"],"l":["ஈதுணர்ந்தங் கென்போல்வார் சிற்சிலவர் பொருள்விழைவால்","கோதுறுவார் மரபிறந்து கோள்விராஅய்ச் சிறிதச்சில்","போதுறத்தாம் பொறித்தலும்அப் பெற்றிஉணர்ந் தாங்குரைத்த","தீதில்திரு அருட்செல்வ ராயப்பேர் சேமத்தான்."],"no":"48"},{"s":["(இறுக்கம் இரத்தனம்)"],"l":["மறுக்கத்தான் அமரர்எலாம் நொந்தழுலும் வந்தழலும்","பொறுக்கத்தான் அருநஞ்சம் அமுதுண்டு பொன்மிடறுங்","கறுக்கத்தான் உளம்வைத்த கண்ணாளன் கழற்கன்பான்","இறுக்கத்தான் கற்றவன்ஓர் இரத்தினம்என பானோடு."],"no":"49"},{"s":["(கூட்டுறவின் உறுதிப்பாடு)"],"m":["கலி நிலைத்துறை"],"l":["வில்லா ருஞ்சிறு பிள்ளை மதிப்பிஞ் சணிவேணிப்","பொல்லார் மன்றா டியசே வடிசேர் புலமிக்கான்","நல்லார் நம்பெரு மக்கட் கினியா னவையில்லான்","மல்லார் திந்தோள் நம்பி அவன்துணை வலியாலே."],"no":"50"},{"s":["(தடுக்க எழுந்தனர்)"],"m":["தரவு கொச்சகக் கலிப்பா"],"l":["சிவநேசச் சிவராஜ யோகியர்க்காம் திருச்சிறந்த","தவநேசன் வாசுதேவப் பெயர்கொள் தகுதியனே","பவநேச மற்றார்கள் பற்றுபசு பதிக்கினிய","நவநேசன் ஐயாசாமிப் பெயரோ னேஇருவர்."],"no":"51"},{"s":["(வள்ளலின் திருச்சமூகத்திற்கு விண்ணப்பம்)"],"l":["தங்களைமுன் னிட்டவரைத் தடுத்ததன்றி அறம்நேக்கி","அங்குசிலர் பொருள்ஈந்தும் அவர்தனியே கரந்துமீட்","டுங்கச்சில் இட்டுவெளி யாக்குறக்கண் டுள்ளுடைந்து","மங்கலஞ்செய் நாயகர்க்கு வழிமொழிவிண் ணப்பித்து."],"no":"52"},{"s":["(அன்பர் இரத்தினம் முயற்சி)"],"l":["முறையுளித்தாம் அச்சியற்ற இரத்தினப்பேர் முதுக்குறைவன்","இறைஅருளுக் கேற்றிரப்ப எந்தைஅருள் இசைவின்றிக்","குறைஇரந்தார் குறைக்கிரங்குங் கொள்கைகண்ட வக்குணவான்","மிறைஉள்ளார் மிகைஅறுக்க மேற்கொண்டங் குசாவுதலும்."],"no":"53"},{"s":["(வைப்பு நிதி)"],"l":["பல்லவகோத் திரத்துவந்த சபாபதிமால் பயந்தருளும்","நல்லவன்எம் உயிர்த்துணையான் நாயனார் கழல்மறவாச்","செல்வமிகு காரணத்தா னுஞ்செல்வ ராயன் என","வல்லபடி முன்நுவன்ற வண்மைப்பேர்ச் சேமநிதி."],"no":"54"},{"s":["(தொழுவூர் வேலாயுத முதலியார்)"],"m":["அறுசீர்க் கழிநெடிலடி ஆசிரிய விருத்தம்"],"l":["தன்அடைந்தார் தானாகத் தாங்குபெருந் தயாளன் சற்குணங்கள் எல்லாம்","பொன்னுருஒன் றெடுத்ததெனும் புகழாளி உயிரும்ஒரு பொருள்அன் றாக","என்னவர்க்கும் ஈகைபயிற் றெடுத்தல்உணர் வினுக்குறையுள் யார்க்குந் தந்த","முன்னம்உணர்ந் துபகரிக்கு முதலியப்பா அண்ணல்அருண் முளைநன் மீளி."],"no":"55"},{"s":["(புதுவை வேலு)"],"m":["தரவு கொச்சகக் கலிப்பா"],"l":["விற்புருவம் நெறித்தருளி வீறடங்கப் புரம்பொடித்த","பொற்புருவச் சிலையாளி புண்ணியநீற் றன்புடையான்","அற்புருவன் அருட்பிரகா சப்பெருமான் திருவருட்குச்","சொற்புதுவை வேலையன் றனைத்துணையாத் துணைகொண்டு."],"no":"56"},{"s":["(திருஅருட்பா முதல் பதிப்பு)"],"l":["வேண்டுவன உபகரிக்கக் கலிநாற்பத் தொன்பதுநூற் றறுபான் மேலெட்","டாண்டெழுதா வெழுத்தேற்றி நான்குமுறை அரசறிய வெளியிட் டியார்க்கும்","பூண்டெழுபேர் இன்பமகிழ் வதுபெருகப் பணிபுரியும் பெற்றி யானே","காண்தகுசீர்த் தேவநா யகன் அருளும் இரத்தினப்போர்க் காத்திட்டானே."],"no":"57"},{"s":["(திருஅருட்பா எனும் தரு தழைக்க தொடங்கியது)"],"l":["மிக்கமறை ஏத்துமுக்கண் வித்தகனார் திருமயிலைத்","தொக்கஇளங் கோக்குடியில் வருந்தூயன் குணநிதியான்","சிக்கிட்டி அருள்சோம சுந்தரன்செய் தாளாண்மை","தக்குலகு திருஅருட்பா இனிதுபெறத் தழைத்தன்றே."],"no":"58"},{"s":["(சீனிவாச வரதர்)"],"l":["நேசம் எல்லாம் உடையார்க்காய் உள்ளம் உருகி நிறைஅழிந்த","தேசன்எங்கள் சடகோபன் தெய்வத்தமிழோர் வடிவாகிப்","பாசங்கழன்று வடகலைப்பாற் கடற்கோர் பஃறியாம்சீனி","வாசவரதப் பெயர்கொள்அறங் கரையும்நாவின் மறைக்கொழுந்து."],"no":"59"},{"s":["(வீராசாமி என்னும் தவக்கொழுந்து)"],"m":["எழுசீர்க் கழிநெடிலடி ஆசிரிய விருத்தம்"],"l":["வேதனார் மாலார் காணரும் முக்கண் விகிர்தனார் விளம்பரு ஞான","போதனார் அளவாப் புனிதனார் நாயேன் புழுத்தலைக் கினிதிருத் தியசெம்","பாதனார் அன்பர் உளம்பிரி யாத பரமனார் அருட்பிர காச","நாதனார் கருணைக் குறையுளார் வீரா சாமிப்பேர் நற்றவக் கொழுந்து."],"no":"60"},{"s":["(தேவநாதரும் அப்பாசாமியாரும்)"],"l":["தவம்அர சிருக்கும் அத்தாணி நெஞ்சர் தகும்உயிர்க் கின்புசெய் தக்க","சிவம்உணர் பெரியர் அருட்பிரகாச தேசனார் திருவடிக் கன்பர்","அவம்அறு தேவ நாயகன் அப்பா சாமியே ஆதிஆ ரியர்கள்","நவம்உறு சென்னைக் கூடன்மற் றுள்ள நற்றலந் தொறுநங்கள் நாதன்."],"no":"61"},{"s":["(திருஅருட்பா வரலாறு)"],"l":["பொன்பழித் தலர்செந் தாமரை குழைத்த பூங்கழற் கன்பராய் உள்ளார்","தன்பொரூஉஞ் சீர்த்தச் சமரச வேத சன்மார்க்கத் தனிப்பெருஞ்சங்கத்","தென்பவம் அறுக்கும் எம்பெரு மக்கள்இன் செவிக்களம் புகுந் தெளியேன்","துன்பறச் சென்னி அரசிருந் தன்றித் தூயநல் லருள்வர லாறே."],"no":"62"},{"s":["(திருவருளால் வகுக்கப்பெற்ற திருமுறைகள்)"],"m":["தரவு கொச்சகக் கலிப்பா"],"l":["நடந்தசெயல் அருள்காட்ட நான்வகுத்த படியன்றி","மடம்படும்என் அறிவானே வகுத்ததன்றாம் ஆதலினால்","இடம்படுதம் உணர்உணர்வின் எம்பெருமக் கள்சவையும்","உடம்படும்புன் மொழிஎள்ளா துலகமெலா மோங்குகவே."],"no":"63"}];
+function varalaru(){
+  setNav(false);tools(false);document.title='திருஅருட்பா வரலாறு · திருவருட்பா';
+  const B=b=>`${(b.h||[]).map(x=>`<h3 class="gh">${esc(x)}</h3>`).join('')}${(b.s||[]).map(x=>`<p class="gs">${esc(x)}</p>`).join('')}${(b.m||[]).map(x=>`<p class="gs"><span class="mtr">${esc(x)}</span></p>`).join('')}
+  <div class="gv">${b.no?`<span class="vn">${esc(b.no)}</span>`:''}<p class="verse">${b.l.map(l=>`<span class="ln${l[0]=='\t'?' ind':''}">${esc(l.replace(/^\t/,''))}</span>`).join('')}</p></div>${(b.n||[]).map(x=>`<p class="gs" style="font-size:13px">${esc(x)}</p>`).join('')}`;
+  show(`${crumb([])}<article class="song guru"><div class="shead"><h2 class="gt">திருஅருட்பா வரலாறு</h2><p>தொழுவூர் வேலாயுத முதலியார் இயற்றியது · ${VARALARU.length} பாடல்கள்</p></div>${VARALARU.map(B).join('')}${lampSvg}</article>${foot}`);
+}
+const ABOUT=[
+ ['வள்ளலார்','திருவருட்பிரகாச வள்ளலார் என்று போற்றப்படும் இராமலிங்க அடிகளார் (1823–1874) சிதம்பரத்திற்கு அருகிலுள்ள மருதூரில் பிறந்தவர். உயிர்களிடத்து அன்பும் இரக்கமும் காட்டும் சீவகாருண்ய நெறியையும், சமரச சுத்த சன்மார்க்க நெறியையும் உலகுக்கு அளித்தார். வடலூரில் சத்திய தருமச்சாலையையும் சத்திய ஞான சபையையும் நிறுவினார்.'],
+ ['திருவருட்பா','வள்ளலார் அருளிய பாடல்கள் திருவருட்பா என்ற பெயரில் ஆறு திருமுறைகளாகத் தொகுக்கப்பட்டுள்ளன. அருட்பெருஞ்ஜோதி அகவல் உள்ளிட்ட பாடல்கள் ஆறாம் திருமுறையில் இடம்பெறுகின்றன.'],
+ ['இப்பதிப்பு','இச்செயலியில் ஆறு திருமுறைகளின் 5,818 பாடல்களும் உள்ளன. ஒவ்வொரு திருமுறையும் பதிகங்களாகவும், பதிகங்கள் பாடல்களாகவும் வரிசைப்படுத்தப்பட்டுள்ளன.'],
+ ['வெளியீடு','Vallalar Universal Mission USA வெளியீடு.']];
+function about(){
+  setNav(false);tools(false);document.title='இந்நூல் பற்றி · திருவருட்பா';
+  show(`${crumb([])}<div class="ph"><span class="kicker">இந்நூல் பற்றி</span><h1>திருவருட்பா</h1></div>
+  <article class="song about">${ABOUT.map(([h,t])=>`<section><h3>${esc(h)}</h3><p>${esc(t)}</p></section>`).join('')}${lampSvg}</article>${foot}`);
+}
+/* favourites */
+let favs=new Set(store.get('favs',[]));
+const saveFavs=()=>store.set('favs',[...favs]);
+function favorites(){
+  setNav(false);tools(false);document.title='பிடித்தவை · திருவருட்பா';
+  const list=[...favs].filter(n=>S[n-1]).sort((a,b)=>a-b);
+  show(`${crumb([])}<div class="ph"><span class="kicker">என் பட்டியல்</span><h1>பிடித்தவை</h1><p>${list.length} பாடல்${plural(list.length)} · இக்கருவியில் மட்டும் சேமிக்கப்படும்</p></div>
+  ${list.length?`<ul class="list">${list.map(n=>{const s=S[n-1];return `<li><a href="#s${n}"><span class="sn">${n}</span><span><span class="x">${esc(txt(s.l[0]))}</span><span class="d">${esc(P[pIndex(s)].t)}</span></span>${chev}</a></li>`}).join('')}</ul>`:'<div class="state"><b>இன்னும் எதுவும் இல்லை</b><span>ஒரு பாடலைப் படிக்கும்போது ☆ பிடித்தவை பொத்தானைத் தொடுக.</span></div>'}${foot}`);
+}
+/* first-line index */
+let IDX=null;
+function buildIdx(){if(IDX)return;const col=new Intl.Collator('ta');const rows=S.map(s=>({n:s.n,f:txt(s.l[0]).replace(/^[^\u0B80-\u0BFF]+/,'').trim()}));rows.sort((a,b)=>col.compare(a.f,b.f)||a.n-b.n);
+  const g=new Map();for(const r of rows){const k=r.f[0]||'#';if(!g.has(k))g.set(k,[]);g.get(k).push(r)}IDX=g}
+function index(letter){
+  buildIdx();setNav(false);tools(false);document.title='முதற்குறிப்பு அகரவரிசை · திருவருட்பா';
+  const keysL=[...IDX.keys()];const L=IDX.has(letter)?letter:keysL[0];const rows=IDX.get(L);
+  const sub=new Map();for(const r of rows){const m=r.f.match(/^.[\u0BBE-\u0BCD\u0BD7]?/);const k=m?m[0]:L;if(!sub.has(k))sub.set(k,[]);sub.get(k).push(r)}
+  show(`${crumb([])}<div class="ph"><span class="kicker">அகரவரிசை</span><h1>முதற்குறிப்பு அகரவரிசை</h1><p>பாடலின் முதல் வரியைக் கொண்டு தேடுக · ${S.length} பாடல்கள்</p></div>
+  <div class="chips" role="tablist">${keysL.map(k=>`<a role="tab" aria-selected="${k==L}" href="#index-${keysL.indexOf(k)+1}">${esc(k)}</a>`).join('')}</div>
+  ${[...sub].map(([k,rs])=>`<h2 class="sec">${esc(k)} · ${rs.length}</h2><ul class="list">${rs.map(r=>`<li><a href="#s${r.n}"><span class="sn">${r.n}</span><span class="x">${esc(r.f)}</span>${chev}</a></li>`).join('')}</ul>`).join('')}${foot}`);
+}
+/* song of the day */
+function todaySong(){const d=new Date();const key=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;let h=5381;for(const c of key)h=((h*33)^c.charCodeAt(0))>>>0;return S[h%S.length]}
+/* transliteration for reading */
+function readTr(t){return tr(t).replace(/ngk/g,'ng').replace(/njch/g,'nj').replace(/nth/g,'nd').replace(/nt(?=[aeiou])/g,'nd').replace(/mp/g,'mb').replace(/rr/g,'tr').replace(/_/g,' ')}
+/* sharing */
+function songText(s,max){const p=P[pIndex(s)];let ls=s.l.map(l=>txt(l));if(max&&ls.length>max)ls=ls.slice(0,max).concat('…');return ls.join('\n')+`\n\n— திருவருட்பா, ${D.m[s.mi].t}, ${p.t}, பாடல் ${s.n}\nVallalar Universal Mission USA`}
+let toastT;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
+async function copySong(s){try{await navigator.clipboard.writeText(songText(s));toast('பாடல் நகலெடுக்கப்பட்டது')}catch(e){toast('நகலெடுக்க இயலவில்லை')}}
+let logoImg=null;function getLogo(){if(logoImg)return logoImg;logoImg=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='logo.jpg'});return logoImg}
+async function songCard(s){
+  const p=P[pIndex(s)],m=D.m[s.mi];const W=1080,pad=84,fs=40,lh=72;
+  try{await document.fonts.load(`${fs}px "Noto Serif Tamil"`);await document.fonts.load('600 30px "Noto Sans Tamil"')}catch(e){}
+  const c=document.createElement('canvas');const x=c.getContext('2d');x.font=`${fs}px "Noto Serif Tamil"`;
+  const wrap=t=>{const w=t.split(' ');const out=[];let cur='';for(const word of w){const tt=cur?cur+' '+word:word;if(x.measureText(tt).width>W-pad*2&&cur){out.push(cur);cur=word}else cur=tt}if(cur)out.push(cur);return out};
+  let src=s.l;let cut=false;if(src.length>16){src=src.slice(0,16);cut=true}
+  const rows=[];src.forEach(l=>{if(!l){rows.push(null);return}wrap(txt(l)).forEach(r=>rows.push(r));rows.push(null)});
+  const tx=rows.filter((r,i)=>!(r===null&&(i==0||rows[i-1]===null)));if(cut)tx.push('…');
+  const textH=tx.reduce((a,r)=>a+(r===null?lh*.35:lh),0);const H=Math.round(300+textH+260);
+  c.width=W;c.height=H;
+  x.fillStyle='#fbf3df';x.fillRect(0,0,W,H);
+  x.fillStyle='#1f2a5a';x.fillRect(0,0,W,220);
+  const logo=await getLogo();
+  if(logo){x.save();x.beginPath();x.arc(W/2,110,70,0,7);x.fillStyle='#fff';x.fill();x.clip();x.drawImage(logo,W/2-66,44,132,132*logo.height/logo.width);x.restore()}
+  x.textAlign='center';x.fillStyle='#a8782a';x.font='600 30px "Noto Sans Tamil"';x.fillText(p.t,W/2,280);
+  x.fillStyle='#2f2a22';x.font=`${fs}px "Noto Serif Tamil"`;let y=300+lh*.8;for(const r of tx){if(r===null){y+=lh*.35;continue}x.fillText(r,W/2,y);y+=lh}
+  x.strokeStyle='#d9a441';x.lineWidth=2;x.beginPath();x.moveTo(W/2-120,y+10);x.lineTo(W/2+120,y+10);x.stroke();
+  x.fillStyle='#7b705e';x.font='28px "Noto Sans Tamil"';x.fillText(`திருவருட்பா · ${m.t} · பாடல் ${s.n}`,W/2,y+70);
+  x.fillStyle='#1f2a5a';x.font='600 28px "Noto Sans Tamil"';x.fillText('Vallalar Universal Mission USA',W/2,y+120);
+  return await new Promise((res,rej)=>{try{c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png')}catch(e){rej(e)}});
+}
+let dl=null;
+async function saveCard(s,btn){btn.disabled=true;try{const b=await songCard(s);const name=`thiruvarutpa-${s.n}.png`;const file=new File([b],name,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'திருவருட்பா'});return}catch(e){if(e&&e.name=='AbortError')return}}
+  const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('படம் சேமிக்கப்பட்டது')}catch(e){toast('படம் சேமிக்க இயலவில்லை')}finally{btn.disabled=false}}
+
+function whole(mi,pi){
+  const m=D.m[mi],p=m&&m.p[pi];if(!p)return murai(mi);setNav(false);tools(false);document.title=p.t+' · திருவருட்பா';
+  store.set('last',p.s[0][0]);
+  const gi=P.indexOf(p),pv=P[gi-1],nx=P[gi+1];
+  show(`${crumb([[`#m${mi+1}`,m.t],[`#m${mi+1}-p${pi+1}`,p.t]])}${vm(p,'all')}
+  <article class="song whole"><div class="shead"><h2 style="margin-top:0">${esc(p.t)}</h2><p>${esc(m.t)} · ${p.s.length} பாடல்${plural(p.s.length)}</p>${p.mts.map(t=>`<span class="mtr">${esc(t)}</span> `).join('')}</div>
+  <p class="tcm">${TCM}</p>
+  ${p.s.map(s=>{const so=S[s[0]-1];const mt=p.mts.length>1&&metre(so)?`<p class="slab" style="font-size:13px">${esc(metre(so))}</p>`:'';return `<section class="item" id="w${s[0]}">${so.lb?so.lb.map(x=>`<p class="slab">${esc(x)}</p>`).join(''):''}${mt}<span class="num"><a class="sn" href="#s${s[0]}" aria-label="பாடல் ${s[0]} தனியாக">${s[0]}</a></span>${verseHtml(s[2])}</section>`}).join('')}
+  <p class="tcm end">${TCM}</p>${lampSvg}</article>
+  <div class="pn2">${pv?`<a href="#m${pv.mi+1}-p${pv.pi+1}-all"><small>‹ முந்தைய பதிகம்</small><b>${esc(pv.t)}</b></a>`:'<span></span>'}${nx?`<a href="#m${nx.mi+1}-p${nx.pi+1}-all"><small>அடுத்த பதிகம் ›</small><b>${esc(nx.t)}</b></a>`:''}</div>${foot}`);
+  const one=main.querySelector('.vm [data-m=one]');one.onclick=e=>{const it=[...main.querySelectorAll('.item')].find(x=>x.getBoundingClientRect().bottom>120);if(it){e.preventDefault();location.hash='#s'+it.id.slice(1)}};
+  if(wantW){const el=$('w'+wantW);wantW=null;if(el)el.scrollIntoView({block:'start'})}
+}
+let SF=0,SN=100;
+function search(q,keep){
+  buildIndex();setNav(false);tools(true);if(!keep){SN=100}
+  const lq=loose(q),tq=tamilRaw(q);
+  if(!lq&&!tq){show('<div class="state"><b>தேடல்</b><span>தமிழிலோ ஆங்கில எழுத்திலோ ஒரு சொல்லை எழுதுக.</span></div>');return}
+  const isTa=tq.length>0;const all=[],seen=new Set();
+  if(isTa)for(let i=0;i<S.length;i++)if(flat[i].includes(tq)){all.push(i);seen.add(i)}
+  const scan=k=>{for(let i=0;i<S.length;i++)if(!seen.has(i)&&keys[i].includes(k)){all.push(i);seen.add(i)}};
+  if(lq.length>=2)scan(lq);
+  if(!all.length&&lq.length>=5)scan(lq.replace(/(m|n|u|i)$/,''));
+  const cnt=[0,0,0,0,0,0];all.forEach(i=>cnt[S[i].mi]++);
+  const hits=SF?all.filter(i=>S[i].mi==SF-1):all;
+  const ph=P.filter(p=>(!SF||p.mi==SF-1)&&((tq&&p.r.includes(tq))||(lq.length>=2&&p.k.includes(lq)))).slice(0,20);
+    const line=s=>{for(const t of clean(s.l)){if((tq&&tamilRaw(t).includes(tq))||(lq&&loose(t).includes(lq)))return t}const L=clean(s.l);for(let j=0;j<L.length-1;j++){const t=L[j]+' '+L[j+1];if((tq&&tamilRaw(t).includes(tq))||(lq&&loose(t).includes(lq)))return t}return L[0]};
+  const qw=q.trim().split(/\s+/).filter(Boolean).map(x=>({r:tamilRaw(x),k:loose(x)}));
+  const mark=t=>t.split(' ').map(w=>{const r=tamilRaw(w),k=loose(w);const hit=qw.some(x=>(x.r&&r&&(r.includes(x.r)||(x.r.includes(r)&&r.length>2)))||(!x.r&&x.k.length>=3&&k.includes(x.k))||(x.k.length>=4&&k.length>=4&&(k.includes(x.k)||x.k.includes(k))));return hit?'<mark>'+esc(w)+'</mark>':esc(w)}).join(' ');
+  const shown=hits.slice(0,SN);
+  const html=`<div class="ph"><span class="kicker">தேடல்</span><h1>“${esc(q)}”</h1><p>${hits.length} பாடல்${plural(hits.length)}${ph.length?` · ${ph.length} பதிகங்கள்`:''}</p></div>
+  ${all.length?`<div class="fl" id="fl"><button data-f="0" aria-pressed="${!SF}">அனைத்தும் ${all.length}</button>${cnt.map((c,i)=>c?`<button data-f="${i+1}" aria-pressed="${SF==i+1}">${i+1}ஆம் · ${c}</button>`:'').join('')}</div>`:''}
+  ${ph.length?`<h2 class="sec">பதிகங்கள்</h2><ul class="list">${ph.map(p=>`<li><a href="#m${p.mi+1}-p${p.pi+1}"><span class="badge">${p.pi+1}</span><span><span class="t">${esc(p.t)}</span><span class="d">${esc(D.m[p.mi].t)}</span></span>${chev}</a></li>`).join('')}</ul>`:''}
+  ${hits.length?`<h2 class="sec">பாடல்கள்</h2><ul class="list res">${shown.map(i=>{const s=S[i];return `<li><a href="#s${s.n}"><span class="sn">${s.n}</span><span><span class="x" style="white-space:normal">${mark(line(s))}</span><span class="d">${esc(P[pIndex(s)].t)} · ${s.mi+1}ஆம் திருமுறை</span></span>${chev}</a></li>`}).join('')}</ul>${hits.length>SN?`<button class="more" id="more">மேலும் காட்டு (${hits.length-SN} மீதம்)</button>`:''}`:(ph.length?'':'<div class="state"><b>பொருந்தும் பாடல் இல்லை</b><span>வேறு எழுத்துக்கூட்டலில் முயலுக, எ.கா. jothi அல்லது jyothi.</span></div>')}`;
+  const y=scrollY;main.classList.contains('srch')?(main.innerHTML=html):show(html);main.classList.add('srch');if(keep)scrollTo(0,y);
+  const fl=$('fl');if(fl)fl.onclick=e=>{const b=e.target.closest('button');if(!b)return;SF=+b.dataset.f;search(q)};
+  const mo=$('more');if(mo)mo.onclick=()=>{SN+=100;search(q,true)};
+  window.__rows=hits.map(i=>({'பாடல்':String(S[i].n),'பதிகம்':P[pIndex(S[i])].t,'வரி':line(S[i])}));
+}
+function route(){
+  if(!D)return;const h=location.hash.slice(1);let m;main.classList.remove('srch');
+  if(m=h.match(/^s(\d+)(?:\?.*)?$/))song(+m[1]);
+  else if(m=h.match(/^m(\d+)-p(\d+)-all$/))whole(+m[1]-1,+m[2]-1);
+  else if(m=h.match(/^m(\d+)-p(\d+)$/))pathigam(+m[1]-1,+m[2]-1);
+  else if(h=='guru')guru();
+  else if(h=='varalaru')varalaru();
+  else if(m=h.match(/^m(\d+)$/))murai(+m[1]-1);
+  else if(h=='search'&&$('q').value.trim())search($('q').value.trim());
+  else if(h=='thanks')thanks();
+  else if(h=='about')about();
+  else if(h=='fav')favorites();
+  else if(m=h.match(/^index(?:-(\d+))?$/)){buildIdx();index([...IDX.keys()][(+m[1]||1)-1])}
+  else home();
+}
+function go(n){if(n>=1&&n<=S.length)location.hash='#s'+n}
+
+/* ---------- controls ---------- */
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+$('sbtn').onclick=()=>{const open=$('tools').classList.contains('closed');tools(open);if(open)$('q').focus()};
+const R=document.documentElement;
+const pref={size:store.get('size',20),theme:store.get('theme2','royal'),align:store.get('align2','start'),lh:store.get('lh2','2.2')};
+function applyPrefs(){R.style.setProperty('--verse',pref.size+'px');R.style.setProperty('--lh',pref.lh);R.dataset.read=pref.theme;R.dataset.align=pref.align;R.style.setProperty('--align',pref.align=='start'?'left':'center');
+  $('szv').textContent=pref.size;$('szr').value=pref.size;
+  for(const [id,k] of [['theme','theme'],['align','align'],['lh','lh']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==pref[k]));
+  
+  const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=pref.theme=='night'?'#1b1a16':pref.theme=='royal'?'#141c40':'#1f2a5a'}
+function setPref(k,v){pref[k]=v;store.set(k=='theme'?'theme2':k=='lh'?'lh2':k=='align'?'align2':k,v);applyPrefs()}
+applyPrefs();
+$('smaller').onclick=()=>setPref('size',Math.max(15,pref.size-1));
+$('bigger').onclick=()=>setPref('size',Math.min(34,pref.size+1));
+$('szr').oninput=e=>setPref('size',+e.target.value);
+for(const id of ['theme','align','lh'])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPref(id,b.dataset.v)});
+
+const openSheet=()=>{$('sheet').classList.remove('hide');$('done').focus()},closeSheet=()=>$('sheet').classList.add('hide');
+$('aa').onclick=openSheet;$('aa2').onclick=openSheet;$('done').onclick=closeSheet;
+$('sheet').addEventListener('click',e=>{if(e.target.id=='sheet')closeSheet()});
+addEventListener('keydown',e=>{if(e.key=='Escape')closeSheet()});
+
+let qt;$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{const v=$('q').value.trim();if(!v){if(location.hash=='#search')history.back();return}if(location.hash!='#search')location.hash='#search';else search(v)},250)});
+$('q').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();const v=$('q').value.trim();if(v){if(location.hash!='#search')location.hash='#search';else search(v);$('q').blur()}}});
+$('jump').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();const n=parseInt($('jump').value,10);if(n>=1&&n<=S.length){go(n);$('jump').value='';$('jump').blur()}}});
+$('jump').addEventListener('change',()=>{const n=parseInt($('jump').value,10);if(n>=1&&n<=S.length){go(n);$('jump').value=''}});
+addEventListener('keydown',e=>{if(!$('sheet').classList.contains('hide'))return;if(!cur||!/^#s/.test(location.hash)||/input/i.test(document.activeElement.tagName))return;if(e.key=='ArrowLeft')go(cur-1);if(e.key=='ArrowRight')go(cur+1)});
+function swipe(el){let x0=null,y0=null;el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});el.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy))go(dx<0?cur+1:cur-1)},{passive:true})}
+addEventListener('claude:export',e=>{if(location.hash=='#search'&&window.__rows)e.detail.setRows('.res',window.__rows)});
+load().catch(err=>{main.innerHTML='<div class="state"><img src="icon.svg" alt=""><b>பாடல்களை ஏற்ற இயலவில்லை</b><span>பக்கத்தை மீண்டும் திறக்கவும்.</span></div>';console.error(err)});
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
+</html>

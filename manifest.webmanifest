@@ -1,0 +1,20 @@
+{
+  "name": "திருவருட்பா",
+  "short_name": "திருவருட்பா",
+  "description": "திருவருட்பிரகாச வள்ளலார் அருளிய திருவருட்பா - ஆறு திருமுறைகள், 5,818 பாடல்கள். Vallalar Universal Mission USA.",
+  "lang": "ta",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1f2a5a",
+  "theme_color": "#141c40",
+  "categories": ["books", "education", "lifestyle"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
